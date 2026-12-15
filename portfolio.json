@@ -1,11 +1,14 @@
 {
   "_readme": "Single source of truth for README.md. Edit this file — update_readme.py regenerates everything between the <!-- ...:START --> / <!-- ...:END --> markers. Project description/tags/live-link are pulled live from GitHub (repo description, topics, homepage); project_overrides only adds emoji, a key insight, and display order on top of that.",
-
   "profile": {
     "name": "Gaurav Nikam",
-    "roles": ["Data Analyst", "ML Engineer", "BI Developer"],
+    "roles": [
+      "Data Analyst",
+      "ML Engineer",
+      "BI Developer"
+    ],
     "tagline": "Turning raw data into real decisions",
-    "bio": "Data analyst fresher from Pune, Maharashtra with a BBA-CA background, currently pursuing MCA at Sinhgad Institute of Management. Focused on e-commerce & business analytics — customer behavior, sales patterns, and operational data.",
+    "bio": "Data analyst fresher from Pune, Maharashtra with a BBA-CA background and an MCA (2024-2026) from Sinhgad Institute of Management. Focused on e-commerce and business analytics: customer behavior, sales patterns, and operational data.",
     "location": "Pune, Maharashtra, India",
     "open_to_work": true,
     "email": "gauravnikam072@gmail.com",
@@ -17,56 +20,159 @@
     },
     "quick_stats": {
       "live_apps": "3+",
-      "projects": "6",
+      "projects": "7",
       "records_analyzed": "100K+",
-      "certifications": "14"
+      "certifications": "17"
     }
   },
-
   "skills": [
-    { "name": "Python",       "level": 75, "category": "Languages"     },
-    { "name": "SQL",          "level": 60, "category": "Languages"     },
-    { "name": "Pandas",       "level": 75, "category": "Libraries"     },
-    { "name": "NumPy",        "level": 70, "category": "Libraries"     },
-    { "name": "Power BI",     "level": 70, "category": "Visualization" },
-    { "name": "Tableau",      "level": 45, "category": "Visualization" },
-    { "name": "Matplotlib",   "level": 65, "category": "Visualization" },
-    { "name": "Excel",        "level": 75, "category": "Tools"         },
-    { "name": "Git / GitHub", "level": 65, "category": "Tools"         }
+    {
+      "name": "Python",
+      "level": 75,
+      "category": "Languages"
+    },
+    {
+      "name": "SQL",
+      "level": 60,
+      "category": "Languages"
+    },
+    {
+      "name": "Pandas",
+      "level": 75,
+      "category": "Libraries"
+    },
+    {
+      "name": "NumPy",
+      "level": 70,
+      "category": "Libraries"
+    },
+    {
+      "name": "Power BI",
+      "level": 70,
+      "category": "Visualization"
+    },
+    {
+      "name": "Tableau",
+      "level": 45,
+      "category": "Visualization"
+    },
+    {
+      "name": "Matplotlib",
+      "level": 65,
+      "category": "Visualization"
+    },
+    {
+      "name": "Excel",
+      "level": 75,
+      "category": "Tools"
+    },
+    {
+      "name": "Git / GitHub",
+      "level": 65,
+      "category": "Tools"
+    }
   ],
-
   "education": [
     {
       "degree": "MCA — Master of Computer Applications",
       "institution": "Sinhgad Institute of Management, Pune (SPPU)",
       "year": "2024 – 2026",
-      "status": "Pursuing"
+      "status": "Completed"
     },
     {
       "degree": "BBA-CA — Bachelor of Business Administration (Computer Applications)",
-      "institution": "Sinhgad College, Pune (SPPU)",
+      "institution": "CMCS, Gangapur Road, Nashik (SPPU)",
       "year": "2021 – 2024",
       "status": "Completed"
     }
   ],
-
   "certifications": [
-    { "name": "Artificial Intelligence: Concepts & Techniques", "issuer": "NPTEL",                    "date": "2025" },
-    { "name": "Machine Learning with Python",                   "issuer": "Anaconda",                 "date": "2025" },
-    { "name": "Machine Learning Statistical Foundations",       "issuer": "Wolfram Research",         "date": "2025" },
-    { "name": "Microsoft Azure AI Essentials",                  "issuer": "Microsoft",                "date": "2025" },
-    { "name": "Azure Data Engineer Associate (DP-203) Prep",    "issuer": "LinkedIn / Microsoft Press","date": "2025" },
-    { "name": "Introduction to Large Language Models",          "issuer": "Google",                   "date": "2025" },
-    { "name": "Introduction to Generative AI",                  "issuer": "Google",                   "date": "2025" },
-    { "name": "British Airways Data Science Simulation",        "issuer": "Forage",                   "date": "2025" },
-    { "name": "Deloitte Australia Data Analytics Simulation",   "issuer": "Forage",                   "date": "2025" },
-    { "name": "Python 101 for Data Science",                    "issuer": "IBM",                      "date": "2025" },
-    { "name": "Data Science Tools",                             "issuer": "IBM",                      "date": "2025" },
-    { "name": "Data Science 101",                                "issuer": "IBM",                      "date": "2025" },
-    { "name": "Python Programming and SQL",                     "issuer": "ExcelR",                   "date": "2022" },
-    { "name": "Advanced Excel, PowerPoint & Word",               "issuer": "ExcelR",                   "date": "2022" }
+    {
+      "name": "Associate Data Analyst in SQL",
+      "issuer": "DataCamp",
+      "date": "2026"
+    },
+    {
+      "name": "Introduction to Power BI",
+      "issuer": "DataCamp",
+      "date": "2026"
+    },
+    {
+      "name": "SQL (Basic, Intermediate, Advanced)",
+      "issuer": "HackerRank",
+      "date": "2026"
+    },
+    {
+      "name": "Artificial Intelligence: Concepts & Techniques",
+      "issuer": "NPTEL",
+      "date": "2025"
+    },
+    {
+      "name": "Machine Learning with Python",
+      "issuer": "Anaconda",
+      "date": "2025"
+    },
+    {
+      "name": "Machine Learning Statistical Foundations",
+      "issuer": "Wolfram Research",
+      "date": "2025"
+    },
+    {
+      "name": "Microsoft Azure AI Essentials",
+      "issuer": "Microsoft",
+      "date": "2025"
+    },
+    {
+      "name": "Azure Data Engineer Associate (DP-203) Prep",
+      "issuer": "LinkedIn / Microsoft Press",
+      "date": "2025"
+    },
+    {
+      "name": "Introduction to Large Language Models",
+      "issuer": "Google",
+      "date": "2025"
+    },
+    {
+      "name": "Introduction to Generative AI",
+      "issuer": "Google",
+      "date": "2025"
+    },
+    {
+      "name": "British Airways Data Science Simulation",
+      "issuer": "Forage",
+      "date": "2025"
+    },
+    {
+      "name": "Deloitte Australia Data Analytics Simulation",
+      "issuer": "Forage",
+      "date": "2025"
+    },
+    {
+      "name": "Python 101 for Data Science",
+      "issuer": "IBM",
+      "date": "2025"
+    },
+    {
+      "name": "Data Science Tools",
+      "issuer": "IBM",
+      "date": "2025"
+    },
+    {
+      "name": "Data Science 101",
+      "issuer": "IBM",
+      "date": "2025"
+    },
+    {
+      "name": "Python Programming and SQL",
+      "issuer": "ExcelR",
+      "date": "2022"
+    },
+    {
+      "name": "Advanced Excel, PowerPoint & Word",
+      "issuer": "ExcelR",
+      "date": "2022"
+    }
   ],
-
   "project_overrides": {
     "LexAI": {
       "emoji": "⚖️",
@@ -98,8 +204,15 @@
       "emoji": "🗄️",
       "key_insight": "Interview-grade SQL: window functions, CTEs, and query optimization",
       "order": 6
+    },
+    "VELOOP-Task01-Data-Analytics": {
+      "emoji": "🧭",
+      "key_insight": "Data readiness blueprint: 21 deliverables, 25-section reviewer site, 11/11 browser tests (simulated data)",
+      "order": 7
     }
   },
-
-  "hidden_repos": ["cip-project", "gaurav-nikam-ds"]
+  "hidden_repos": [
+    "cip-project",
+    "gaurav-nikam-ds"
+  ]
 }

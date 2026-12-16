@@ -158,6 +158,23 @@ No description yet.
 </td></tr>
 </table>
 
+<table>
+<tr><td width="100%">
+
+### 🧭 Veloop Task01 Data Analytics
+
+VELOOP Rewards Product Analytics and Data Management
+
+[![Live App](https://img.shields.io/badge/▶%20LIVE%20DEMO-Veloop%20Task01%20Data%20Analytics-6366F1?style=for-the-badge&logo=streamlit&logoColor=white)](https://veloop-task01-data-analytics.vercel.app)
+[![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)](https://github.com/gaurav-nikam-ds/VELOOP-Task01-Data-Analytics)
+
+> 💡 **Key insight:** Data readiness blueprint: 21 deliverables, 25-section reviewer site, 11/11 browser tests (simulated data)
+
+`data-analysis`
+
+</td></tr>
+</table>
+
 <!-- PROJECTS:END -->
 
 <br/>
@@ -255,6 +272,9 @@ No description yet.
 <!-- CERTS:START -->
 | Certificate | Issuer | Year |
 |:---|:---:|:---:|
+| Associate Data Analyst in SQL | DataCamp | 2026 |
+| Introduction to Power BI | DataCamp | 2026 |
+| SQL (Basic, Intermediate, Advanced) | HackerRank | 2026 |
 | Artificial Intelligence: Concepts & Techniques | NPTEL | 2025 |
 | Machine Learning with Python | Anaconda | 2025 |
 | Machine Learning Statistical Foundations | Wolfram Research | 2025 |
@@ -278,8 +298,8 @@ No description yet.
 <!-- EDUCATION:START -->
 | Degree | Institution | Year | Status |
 |:---|:---|:---:|:---:|
-| **MCA — Master of Computer Applications** | Sinhgad Institute of Management, Pune (SPPU) | 2024 – 2026 | Pursuing |
-| **BBA-CA — Bachelor of Business Administration (Computer Applications)** | Sinhgad College, Pune (SPPU) | 2021 – 2024 | Completed |
+| **MCA — Master of Computer Applications** | Sinhgad Institute of Management, Pune (SPPU) | 2024 – 2026 | Completed |
+| **BBA-CA — Bachelor of Business Administration (Computer Applications)** | CMCS, Gangapur Road, Nashik (SPPU) | 2021 – 2024 | Completed |
 <!-- EDUCATION:END -->
 
 <br/>

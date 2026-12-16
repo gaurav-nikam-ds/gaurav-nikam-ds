@@ -146,9 +146,15 @@ def replace_section(content, marker, new_body):
     return new_content
 
 
+def themed_image(asset, width, label):
+    light = f"assets/{asset}.svg#gh-light-mode-only"
+    dark = f"assets/{asset}-dark.svg#gh-dark-mode-only"
+    return (f'<img src="{light}" width="{width}" alt="{label}"/>'
+            f'<img src="{dark}" width="{width}" alt="{label}"/>')
+
+
 def action_link(url, kind, label):
-    return (f'<a href="{url}"><img src="assets/button-{kind}.svg" '
-            f'width="112" alt="{label}"/></a>')
+    return f'<a href="{url}">{themed_image("button-" + kind, "112", label)}</a>'
 
 
 def build_project_grid(overrides):
@@ -162,7 +168,7 @@ def build_project_grid(overrides):
         if o.get("live_url"):
             links = action_link(o["live_url"], "live", "Live demo") + " " + links
         cells.append(
-            f'<td width="50%" valign="top"><a href="{src}"><img src="assets/project-{slug(repo_name)}.svg" width="100%" alt="{o.get("title", repo)}"/></a>'
+            f'<td width="50%" valign="top"><a href="{src}">{themed_image("project-" + slug(repo_name), "100%", o.get("title", repo))}</a>'
             f'<br/><p align="center">{links}</p></td>'
         )
     rows = []

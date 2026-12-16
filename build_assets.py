@@ -65,51 +65,85 @@ def chip(x, y, label, fill=CHIP_BG, stroke=CHIP_BD, color=BODY, size=12):
             + text(x + 11, y + 17.5, label, size, color, 500)), w
 
 
-# Keep the original hero, impact cards and About heading unchanged.
-UPPER_ASSETS = {"hero.svg", "stats.svg", "title-impact.svg", "title-about.svg"}
-# Lower profile: deep teal/slate surfaces, readable cool-white text,
-# and distinct teal, gold, sky and mint accent families.
-LOWER_COLORS = {
-    "#0F172A": "#F0FAFA", "#334155": "#D0E4E6", "#64748B": "#B2CDD1",
-    "#DCE3EC": "#42656C", "#064E4B": "#14454C", "#F59E0B": "#FCD34D",
-    "#0F766E": "#5EEAD4", "#E3F5F1": "#153C3D", "#9ED8CD": "#376D68",
-    "#B45309": "#FCD34D", "#FEF3D7": "#3B3423", "#F5CC7A": "#806A3D",
-    "#0369A1": "#7DD3FC", "#E1F1FB": "#193746", "#8CC8EA": "#426B82",
-    "#15803D": "#86EFAC", "#E2F6E8": "#193D35", "#8FD3A8": "#467C65",
+# Keep the layout fixed and produce a matched pair of theme assets.
+# GitHub's #gh-{light,dark}-mode-only image fragments select the active version.
+LIGHT = {
+    "#0F172A": "#102D33", "#334155": "#39515B", "#64748B": "#526B74",
+    "#DCE3EC": "#CCDCD9", "#064E4B": "#E3F1ED", "#F59E0B": "#0F766E",
+    "#E3F5F1": "#E2F2EE", "#9ED8CD": "#C0DCD5",
+    "#B45309": "#356761", "#FEF3D7": "#EAF2EF", "#F5CC7A": "#C4D8D0",
+    "#0369A1": "#285C70", "#E1F1FB": "#E8F1F4", "#8CC8EA": "#C6DDE4",
+    "#15803D": "#286C57", "#E2F6E8": "#E7F2EC", "#8FD3A8": "#C2DCCF",
+}
+DARK = {
+    "#0F172A": "#F0F6FC", "#334155": "#CDD7DF", "#64748B": "#B2C1CB",
+    "#DCE3EC": "#34434A", "#064E4B": "#202D32", "#F59E0B": "#5EEAD4",
+    "#0F766E": "#5EEAD4", "#E3F5F1": "#173B3B", "#9ED8CD": "#386862",
+    "#B45309": "#E4C77A", "#FEF3D7": "#383224", "#F5CC7A": "#685B3C",
+    "#0369A1": "#8CCDE8", "#E1F1FB": "#203642", "#8CC8EA": "#3A596C",
+    "#15803D": "#9BDBB4", "#E2F6E8": "#21392F", "#8FD3A8": "#436852",
 }
 
 
-def lower_palette(content):
-    # Recolor white card surfaces without changing white text in headings.
-    content = re.sub(r'(<rect\b[^>]*?fill=")#FFFFFF(")', r'\g<1>#142F36\2', content)
-    # Keep the footer gradient deep enough for its light text.
-    gradient = {"#042F2E": "#0B242A", "#0B5F5A": "#12464B", "#0F766E": "#17645F"}
-    content = re.sub(r'stop-color="(#[0-9A-F]{6})"',
-                     lambda m: 'stop-color="' + gradient.get(m[1], m[1]) + '"', content)
-    return re.sub(r'#[0-9A-F]{6}\b', lambda m: LOWER_COLORS.get(m[0], m[0]), content)
+def theme_svg(name, content, theme):
+    if name == "hero.svg" and theme == "dark":
+        return content  # retain the original dark hero exactly
+    palette = LIGHT if theme == "light" else DARK
+    surface = "#F8FAFC" if theme == "light" else "#161B22"
+    content = re.sub(r'(<rect\b[^>]*?fill=")#FFFFFF(")',
+                     lambda m: m[1] + surface + m[2], content)
+    if theme == "light" and name.startswith("title-"):
+        content = content.replace('fill="#FFFFFF"', 'fill="#164E49"')
+    if name in {"hero.svg", "contact.svg"}:
+        if theme == "light":
+            # Soft mint gradient, high-contrast dark typography and teal chart.
+            gradient = {"#042F2E": "#EAF5F1", "#0B5F5A": "#DCECE7", "#0F766E": "#CFE5DF"}
+            extra = {"#FFFFFF": "#164E49", "#CDEBE7": "#39515B",
+                     "#FCD34D": "#0F766E", "#F59E0B": "#0F766E",
+                     "#9CCFC9": "#426761", "#0A3F3C": "#D8ECE5",
+                     "#2FA39A": "#398E82", "#0B5F5A": "#164E49"}
+        else:
+            gradient = {"#042F2E": "#19262B", "#0B5F5A": "#20373B", "#0F766E": "#234748"}
+            extra = {"#CDEBE7": "#D1E5E1", "#FCD34D": "#5EEAD4"}
+        content = re.sub(r'stop-color="(#[0-9A-F]{6})"',
+                         lambda m: 'stop-color="' + gradient.get(m[1], m[1]) + '"', content)
+        palette = {**palette, **extra}
+    else:
+        # Retain neutral gradient definitions in cards; they are not used as fills.
+        content = re.sub(r'stop-color="(#[0-9A-F]{6})"',
+                         lambda m: 'stop-color="' + m[1].lower() + '"', content)
+    return re.sub(r'#[0-9A-F]{6}\b', lambda m: palette.get(m[0], m[0]), content)
 
 
-def action_buttons():
-    # Local SVGs work in GitHub-rendered Markdown without custom CSS or external badge services.
-    for name, label, bg, border, icon in [
-        ("source", "Source code", "#263F48", "#64858B",
-         '<path d="m11 13-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/>'),
-        ("live", "Live demo", "#0F766E", "#2DD4BF",
-         '<path d="M11 12H7v11h11v-4M15 11h8v8M23 11l-11 11"/>'),
-    ]:
-        body = (f'<rect x=".75" y=".75" width="132.5" height="32.5" rx="8" fill="{bg}" stroke="{border}" stroke-width="1.5"/>'
-                + f'<g fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{icon}</g>'
-                + text(30, 22, label, 13, "#FFFFFF", 700))
-        # Button colors are already optimized for contrast and are not recolored.
-        write(f"button-{name}.svg", svg(134, 34, body, label))
-
-
-def write(name, content):
-    if name not in UPPER_ASSETS and not name.startswith("button-"):
-        content = lower_palette(content)
+def write_raw(name, content):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write(content)
+
+
+def write(name, content):
+    write_raw(name, theme_svg(name, content, "light"))
+    write_raw(name.replace(".svg", "-dark.svg"), theme_svg(name, content, "dark"))
+
+
+def action_buttons():
+    # Matched badges with the same dimensions and link labels in both modes.
+    for theme in ("light", "dark"):
+        options = [
+            ("source", "Source code", "#F8FAFC" if theme == "light" else "#212B32",
+             "#7DA49B" if theme == "light" else "#54737A",
+             "#164E49" if theme == "light" else "#E2F1F0",
+             '<path d="m11 13-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/>'),
+            ("live", "Live demo", "#0F766E" if theme == "light" else "#115E59",
+             "#0F766E" if theme == "light" else "#2D8A80", "#FFFFFF",
+             '<path d="M11 12H7v11h11v-4M15 11h8v8M23 11l-11 11"/>'),
+        ]
+        for name, label, bg, border, color, icon in options:
+            body = (f'<rect x=".75" y=".75" width="132.5" height="32.5" rx="8" fill="{bg}" stroke="{border}" stroke-width="1.5"/>'
+                    + f'<g fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 0)">{icon}</g>'
+                    + text(34, 22, label, 13, color, 700))
+            suffix = "-dark" if theme == "dark" else ""
+            write_raw(f"button-{name}{suffix}.svg", svg(134, 34, body, label))
 
 
 def slug(name):

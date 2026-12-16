@@ -12,14 +12,23 @@ from xml.sax.saxutils import escape
 
 OUT = "assets"
 FONT = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
-NAVY = "#0F2137"
 INK, BODY, MUTED, DIM = "#0F172A", "#334155", "#64748B", "#94A3B8"
-CARD, LINE = "#FFFFFF", "#D8DEE9"
-TEAL, TEAL_L, TEAL_BG, TEAL_BD = "#0E7C86", "#6CC4CC", "#E6F4F5", "#A8D5D9"
+CARD, LINE = "#FFFFFF", "#DCE3EC"
+DEEP, TEAL = "#064E4B", "#0F766E"
+AMBER, AMBER_L = "#F59E0B", "#FCD34D"
+# accent sets: main colour, soft background, border
+ACC = [
+    {"m": "#0F766E", "bg": "#E3F5F1", "bd": "#9ED8CD"},   # teal
+    {"m": "#B45309", "bg": "#FEF3D7", "bd": "#F5CC7A"},   # amber
+    {"m": "#0369A1", "bg": "#E1F1FB", "bd": "#8CC8EA"},   # sky
+    {"m": "#15803D", "bg": "#E2F6E8", "bd": "#8FD3A8"},   # green
+]
 CHIP_BG, CHIP_BD = "#F1F5F9", "#CBD5E1"
-GREEN, GREEN_BG, GREEN_BD = "#157F3D", "#E7F6EC", "#9AD4AE"
+GREEN, GREEN_BG, GREEN_BD = "#15803D", "#E2F6E8", "#8FD3A8"
 
-DEFS = ""
+DEFS = ("<defs><linearGradient id=\"hg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">"
+        "<stop offset=\"0\" stop-color=\"#042F2E\"/><stop offset=\"0.55\" stop-color=\"#0B5F5A\"/>"
+        "<stop offset=\"1\" stop-color=\"#0F766E\"/></linearGradient></defs>")
 
 
 def svg(w, h, body, title):
@@ -72,22 +81,24 @@ def hero():
     bars = ""
     for i, h in enumerate([55, 90, 72, 125, 100, 150, 132, 178]):
         x = 655 + i * 38
-        bars += f'<rect x="{x}" y="{272 - h}" width="24" height="{h}" rx="4" fill="#2B4A6A" opacity="{0.55 + i * 0.06:.2f}"/>'
+        col = AMBER if i == 7 else "#2FA39A"
+        op = 1 if i == 7 else 0.35 + i * 0.07
+        bars += f'<rect x="{x}" y="{272 - h}" width="24" height="{h}" rx="4" fill="{col}" opacity="{op:.2f}"/>'
     line = "M667,205 L705,182 L743,192 L781,146 L819,158 L857,106 L895,118 L933,66"
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="{NAVY}" stroke="{TEAL_L}" stroke-width="2.5"/>'
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="#0B5F5A" stroke="{AMBER_L}" stroke-width="2.5"/>'
                    for x, y in [(667, 205), (743, 192), (819, 158), (895, 118), (933, 66)])
     body = (
-        f'<rect width="{W}" height="{H}" rx="16" fill="{NAVY}"/>'
-        f'<rect x="56" y="46" width="268" height="32" rx="16" fill="none" stroke="{TEAL_L}" stroke-opacity="0.6"/>'
-        f'<circle cx="76" cy="62" r="5" fill="{TEAL_L}"/>'
-        + text(90, 67, "OPEN TO WORK  ·  PUNE, INDIA", 12, TEAL_L, 700, 'letter-spacing="1"')
+        f'<rect width="{W}" height="{H}" rx="16" fill="url(#hg)"/>'
+        f'<rect x="56" y="46" width="268" height="32" rx="16" fill="#0A3F3C" stroke="{AMBER_L}" stroke-opacity="0.7"/>'
+        f'<circle cx="76" cy="62" r="5" fill="{AMBER_L}"/>'
+        + text(90, 67, "OPEN TO WORK  ·  PUNE, INDIA", 12, AMBER_L, 700, 'letter-spacing="1"')
         + text(56, 146, "Gaurav Nikam", 64, "#FFFFFF", 800)
-        + text(56, 196, "Data Analyst", 34, TEAL_L, 700)
-        + text(56, 236, "SQL  ·  Python  ·  Power BI  ·  Excel", 19, "#B7C4D6", 500)
-        + text(56, 274, "I turn messy data into decisions: dashboards, forecasts and live apps.", 15, "#8196AE")
-        + f'<rect x="56" y="292" width="64" height="3" rx="1.5" fill="{TEAL_L}"/>'
-        + f'<line x1="640" y1="272" x2="960" y2="272" stroke="#2B4A6A"/>'
-        + f'<path d="{line}" fill="none" stroke="{TEAL_L}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>{bars}{dots}'
+        + text(56, 196, "Data Analyst", 34, AMBER_L, 700)
+        + text(56, 236, "SQL  ·  Python  ·  Power BI  ·  Excel", 19, "#CDEBE7", 500)
+        + text(56, 274, "I turn messy data into decisions: dashboards, forecasts and live apps.", 15, "#9CCFC9")
+        + f'<rect x="56" y="292" width="64" height="3" rx="1.5" fill="{AMBER}"/>'
+        + f'<line x1="640" y1="272" x2="960" y2="272" stroke="#2FA39A" stroke-opacity="0.5"/>'
+        + f'<path d="{line}" fill="none" stroke="{AMBER_L}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>{bars}{dots}'
     )
     write("hero.svg", svg(W, H, body, "Gaurav Nikam, Data Analyst: SQL, Python, Power BI, Excel"))
 
@@ -95,14 +106,14 @@ def hero():
 # ---------------------------------------------------------------- section titles
 def section_title(name, label, sub=""):
     W, H = 1000, 48
-    body = (f'<rect width="{W}" height="{H}" rx="10" fill="{NAVY}"/>'
-            f'<rect x="0" y="0" width="8" height="{H}" rx="4" fill="{TEAL_L}"/>'
+    body = (f'<rect width="{W}" height="{H}" rx="10" fill="{DEEP}"/>'
+            f'<rect x="0" y="0" width="8" height="{H}" rx="4" fill="{AMBER}"/>'
             + text(28, 31, label.upper(), 15, "#FFFFFF", 800, 'letter-spacing="2"'))
     write(f"title-{name}.svg", svg(W, H, body, label))
 
 
-def card(x, y, w, h, r=14):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{CARD}" stroke="{LINE}" stroke-width="1.5"/>'
+def card(x, y, w, h, r=14, fill=CARD, stroke=LINE):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
 
 
 # ---------------------------------------------------------------- stats
@@ -111,11 +122,12 @@ def stats(items):
     cw, gap = 232, 24
     body = ""
     for i, (num, label) in enumerate(items):
+        a = ACC[i % 4]
         x = i * (cw + gap)
-        body += (card(x + 1, 4, cw - 2, H - 8)
-                 + f'<rect x="{x + 22}" y="22" width="36" height="4" rx="2" fill="{TEAL}"/>'
-                 + text(x + 22, 74, num, 40, INK, 800))
-        body += lines_block(x + 22, 102, wrap(label, 28), 13.5, MUTED, 19, 500, 3)[0]
+        body += (card(x + 1, 4, cw - 2, H - 8, 14, a["bg"], a["bd"])
+                 + f'<rect x="{x + 22}" y="22" width="36" height="4" rx="2" fill="{a["m"]}"/>'
+                 + text(x + 22, 74, num, 40, a["m"], 800))
+        body += lines_block(x + 22, 102, wrap(label, 28), 13.5, BODY, 19, 500, 3)[0]
     write("stats.svg", svg(W, H, body, "Impact at a glance"))
 
 
@@ -123,21 +135,22 @@ def stats(items):
 def experience(items):
     W = 1000
     y, body = 0, ""
-    for it in items:
+    for n, it in enumerate(items):
+        a = ACC[[0, 1][n % 2]]
         bl = [wrap(b, 112) for b in it["bullets"]]
         h = 96 + sum(len(l) for l in bl) * 20 + len(bl) * 6 + 18
         body += (card(1, y + 4, W - 2, h - 8)
-                 + f'<rect x="1" y="{y + 4}" width="6" height="{h - 8}" rx="3" fill="{TEAL}"/>'
+                 + f'<rect x="1" y="{y + 4}" width="6" height="{h - 8}" rx="3" fill="{a["m"]}"/>'
                  + text(28, y + 40, it["role"], 21, INK, 800)
-                 + text(28, y + 64, it["org"], 15, TEAL, 600)
+                 + text(28, y + 64, it["org"], 15, a["m"], 700)
                  + text(W - 28, y + 40, it["date"], 13, MUTED, 600, 'text-anchor="end"'))
         tag = it.get("tag")
         if tag:
-            c, w = chip(W - 28 - (len(tag) * 7 + 22), y + 50, tag, TEAL_BG, TEAL_BD, TEAL, 11)
+            c, w = chip(W - 28 - (len(tag) * 7 + 22), y + 50, tag, a["bg"], a["bd"], a["m"], 11)
             body += c
         yy = y + 96
         for lines in bl:
-            body += f'<circle cx="34" cy="{yy - 4}" r="3" fill="{TEAL}"/>'
+            body += f'<circle cx="34" cy="{yy - 4}" r="3" fill="{a["m"]}"/>'
             for j, l in enumerate(lines):
                 body += text(48, yy + j * 20, l, 14, BODY)
             yy += len(lines) * 20 + 6
@@ -149,30 +162,31 @@ def experience(items):
 def project_cards(overrides):
     ordered = sorted(overrides.items(), key=lambda kv: kv[1].get("order", 999))
     for i, (repo, o) in enumerate(ordered, 1):
-        W, H = 488, 336
+        a = ACC[(i - 1) % 4]
+        W, H = 488, 376
         title = o.get("title", repo)
         body = (card(1, 1, W - 2, H - 2, 16)
-                + f'<rect x="24" y="1" width="{W - 48}" height="4" rx="2" fill="{TEAL}"/>'
-                + text(26, 52, f"{i:02d}", 14, DIM, 800, 'letter-spacing="2"'))
+                + f'<rect x="24" y="1" width="{W - 48}" height="5" rx="2.5" fill="{a["m"]}"/>'
+                + text(26, 50, f"{i:02d}", 14, a["m"], 800, 'letter-spacing="2"'))
         if o.get("live_url"):
             c, w = chip(W - 26 - 66, 30, "LIVE", GREEN_BG, GREEN_BD, GREEN, 11)
             body += c
         for k, l in enumerate(wrap(title, 30)[:2]):
-            body += text(26, 84 + k * 28, l, 23, INK, 800)
-        yy = 84 + (len(wrap(title, 30)[:2]) - 1) * 28 + 28
+            body += text(26, 90 + k * 28, l, 23, INK, 800)
+        yy = 90 + (len(wrap(title, 30)[:2]) - 1) * 28 + 28
         d, n = lines_block(26, yy, wrap(o.get("description", ""), 58), 13, MUTED, 18, 400, 3)
         body += d
         yy += n * 18 + 14
-        body += text(26, yy, "MY ROLE", 10.5, TEAL, 800, 'letter-spacing="1.5"')
+        body += text(26, yy, "MY ROLE", 10.5, a["m"], 800, 'letter-spacing="1.5"')
         d, n = lines_block(26, yy + 18, wrap(o.get("role", ""), 62), 13, BODY, 18, 500, 3)
         body += d
         yy += 18 + n * 18 + 12
-        body += text(26, yy, "RESULT", 10.5, NAVY, 800, 'letter-spacing="1.5"')
-        d, n = lines_block(26, yy + 18, wrap(o.get("key_insight", ""), 62), 13, INK, 18, 600, 3)
+        body += text(26, yy, "RESULT", 10.5, a["m"], 800, 'letter-spacing="1.5"')
+        d, n = lines_block(26, yy + 18, wrap(o.get("key_insight", ""), 62), 13, INK, 18, 700, 2)
         body += d
         x = 26
         for s_ in o.get("stack", [])[:4]:
-            c, w = chip(x, H - 46, s_, size=11.5)
+            c, w = chip(x, H - 46, s_, a["bg"], a["bd"], a["m"], 11.5)
             if x + w > W - 20:
                 break
             body += c
@@ -184,11 +198,14 @@ def project_cards(overrides):
 def skills(groups):
     W = 1000
     y, body = 0, ""
-    for cat, names in groups:
-        body += card(1, y + 3, W - 2, 64, 12) + text(24, y + 41, cat, 14, TEAL, 800)
+    for n, (cat, names) in enumerate(groups):
+        a = ACC[n % 4]
+        body += (card(1, y + 3, W - 2, 64, 12)
+                 + f'<rect x="1" y="{y + 3}" width="6" height="64" rx="3" fill="{a["m"]}"/>'
+                 + text(26, y + 41, cat, 14, a["m"], 800))
         x = 230
-        for n in names:
-            c, w = chip(x, y + 22, n, size=12.5)
+        for nm in names:
+            c, w = chip(x, y + 22, nm, a["bg"], a["bd"], a["m"], 12.5)
             body += c
             x += w + 10
         y += 74
@@ -201,14 +218,19 @@ def certs(items):
     rows = (len(items) + 1) // 2
     H = rows * 62 + 4
     body = ""
+    issuers = []
+    for c in items:
+        if c["issuer"] not in issuers:
+            issuers.append(c["issuer"])
     for i, c in enumerate(items):
+        a = ACC[issuers.index(c["issuer"]) % 4]
         col, row = i % 2, i // 2
         x, y = col * (colw + 24), row * 62 + 4
         name = c["name"] if len(c["name"]) <= 52 else c["name"][:50] + "…"
         body += (card(x + 1, y, colw - 2, 54, 10)
-                 + f'<rect x="{x + 1}" y="{y + 12}" width="4" height="30" rx="2" fill="{TEAL}"/>'
+                 + f'<rect x="{x + 1}" y="{y + 10}" width="5" height="34" rx="2.5" fill="{a["m"]}"/>'
                  + text(x + 22, y + 24, name, 14, INK, 700)
-                 + text(x + 22, y + 43, f'{c["issuer"]}  ·  {c["date"]}', 12, MUTED, 500))
+                 + text(x + 22, y + 43, f'{c["issuer"]}  ·  {c["date"]}', 12, a["m"], 600))
     write("certs.svg", svg(W, H, body, "Certifications: " + "; ".join(f'{c["name"]} ({c["issuer"]}, {c["date"]})' for c in items)))
 
 
@@ -217,26 +239,26 @@ def education(items):
     W, colw, H = 1000, 488, 118
     body = ""
     for i, e in enumerate(items[:2]):
+        a = ACC[i % 2]
         x = i * (colw + 24)
         deg = e["degree"].split("—")[0].strip()
         full = e["degree"].split("—")[-1].strip()
-        body += (card(x + 1, 4, colw - 2, H - 8)
-                 + f'<rect x="{x + 24}" y="4" width="{colw - 48}" height="4" rx="2" fill="{TEAL}"/>'
+        body += (card(x + 1, 4, colw - 2, H - 8, 14, a["bg"], a["bd"])
                  + text(x + 24, 44, deg, 24, INK, 800)
-                 + text(x + colw - 24, 42, e["year"], 13, MUTED, 600, 'text-anchor="end"')
+                 + text(x + colw - 24, 42, e["year"], 13, a["m"], 700, 'text-anchor="end"')
                  + text(x + 24, 68, full[:58], 13, BODY, 500)
-                 + text(x + 24, 90, e["institution"][:62], 13, TEAL, 600))
+                 + text(x + 24, 90, e["institution"][:62], 13, a["m"], 700))
     write("education.svg", svg(W, H, body, "Education: " + "; ".join(f'{e["degree"]}, {e["institution"]}, {e["year"]}' for e in items)))
 
 
 # ---------------------------------------------------------------- contact
 def contact():
     W, H = 1000, 140
-    body = (f'<rect width="{W}" height="{H}" rx="16" fill="{NAVY}"/>'
-            f'<rect x="40" y="30" width="48" height="4" rx="2" fill="{TEAL_L}"/>'
+    body = (f'<rect width="{W}" height="{H}" rx="16" fill="url(#hg)"/>'
+            f'<rect x="40" y="30" width="48" height="4" rx="2" fill="{AMBER}"/>'
             + text(40, 70, "Let's work together", 30, "#FFFFFF", 800)
-            + text(40, 98, "Open to entry-level Data Analyst, BI Analyst and MIS Analyst roles", 15, "#B7C4D6", 500)
-            + text(40, 124, "gauravnikam072@gmail.com   ·   linkedin.com/in/gaurav-nikam-ds   ·   gauravnikam.vercel.app", 13.5, TEAL_L, 600))
+            + text(40, 98, "Open to entry-level Data Analyst, BI Analyst and MIS Analyst roles", 15, "#CDEBE7", 500)
+            + text(40, 124, "gauravnikam072@gmail.com   ·   linkedin.com/in/gaurav-nikam-ds   ·   gauravnikam.vercel.app", 13.5, AMBER_L, 600))
     write("contact.svg", svg(W, H, body, "Contact: gauravnikam072@gmail.com, linkedin.com/in/gaurav-nikam-ds"))
 
 

@@ -28,48 +28,103 @@
   "skills": [
     {
       "name": "Python",
-      "level": 75,
+      "level": 0,
       "category": "Languages"
     },
     {
-      "name": "SQL",
-      "level": 60,
+      "name": "SQL (PostgreSQL)",
+      "level": 0,
+      "category": "Languages"
+    },
+    {
+      "name": "DAX",
+      "level": 0,
       "category": "Languages"
     },
     {
       "name": "Pandas",
-      "level": 75,
-      "category": "Libraries"
+      "level": 0,
+      "category": "Data & ML"
     },
     {
       "name": "NumPy",
-      "level": 70,
-      "category": "Libraries"
+      "level": 0,
+      "category": "Data & ML"
+    },
+    {
+      "name": "Scikit-learn",
+      "level": 0,
+      "category": "Data & ML"
+    },
+    {
+      "name": "XGBoost",
+      "level": 0,
+      "category": "Data & ML"
+    },
+    {
+      "name": "EDA",
+      "level": 0,
+      "category": "Data & ML"
+    },
+    {
+      "name": "Forecasting (ETS)",
+      "level": 0,
+      "category": "Data & ML"
     },
     {
       "name": "Power BI",
-      "level": 70,
-      "category": "Visualization"
+      "level": 0,
+      "category": "Visualization & BI"
     },
     {
       "name": "Tableau",
-      "level": 45,
-      "category": "Visualization"
-    },
-    {
-      "name": "Matplotlib",
-      "level": 65,
-      "category": "Visualization"
+      "level": 0,
+      "category": "Visualization & BI"
     },
     {
       "name": "Excel",
-      "level": 75,
-      "category": "Tools"
+      "level": 0,
+      "category": "Visualization & BI"
+    },
+    {
+      "name": "Matplotlib",
+      "level": 0,
+      "category": "Visualization & BI"
+    },
+    {
+      "name": "Seaborn",
+      "level": 0,
+      "category": "Visualization & BI"
+    },
+    {
+      "name": "Streamlit",
+      "level": 0,
+      "category": "Apps & Tools"
+    },
+    {
+      "name": "FastAPI",
+      "level": 0,
+      "category": "Apps & Tools"
+    },
+    {
+      "name": "Flask",
+      "level": 0,
+      "category": "Apps & Tools"
     },
     {
       "name": "Git / GitHub",
-      "level": 65,
-      "category": "Tools"
+      "level": 0,
+      "category": "Apps & Tools"
+    },
+    {
+      "name": "Jupyter",
+      "level": 0,
+      "category": "Apps & Tools"
+    },
+    {
+      "name": "pgAdmin",
+      "level": 0,
+      "category": "Apps & Tools"
     }
   ],
   "education": [

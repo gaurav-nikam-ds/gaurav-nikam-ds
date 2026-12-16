@@ -1,62 +1,59 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=220&section=header&text=Hi,%20I'm%20Gaurav%20👋&fontSize=48&fontColor=fff&animation=fadeIn&fontAlignY=38&desc=Data%20Analyst%20·%20ML%20Engineer%20·%20BI%20Developer&descAlignY=55&descSize=18" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Gaurav%20Nikam&fontSize=52&fontColor=fff&fontAlignY=38&desc=Data%20Analyst%20%7C%20SQL%20%C2%B7%20Python%20%C2%B7%20Power%20BI%20%C2%B7%20Excel&descSize=20&descAlignY=60" width="100%"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=800&color=6366F1&center=true&vCenter=true&width=650&lines=Turning+raw+data+into+real+decisions;3%2B+Live+Apps+in+Production;100K%2B+Records+Analyzed;Open+to+Data+Analyst+Roles+%F0%9F%9A%80" alt="Typing SVG" />
-
-<br/>
+**I turn messy data into decisions: dashboards, forecasts and live apps that answer a business question.**
 
 <a href="https://gauravnikam.vercel.app"><img src="https://img.shields.io/badge/Portfolio-6366F1?style=for-the-badge&logo=vercel&logoColor=white" /></a>
 <a href="https://www.linkedin.com/in/gaurav-nikam-ds"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-<a href="https://www.kaggle.com/gnikam9211"><img src="https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white" /></a>
 <a href="mailto:gauravnikam072@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-
-<br/><br/>
+<a href="https://www.kaggle.com/gnikam9211"><img src="https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white" /></a>
 
 <img src="https://img.shields.io/badge/🟢_Open_to_Work-10B981?style=flat-square&labelColor=0C1220" />
 <img src="https://img.shields.io/badge/📍_Pune,_Maharashtra-6366F1?style=flat-square&labelColor=0C1220" />
-<img src="https://img.shields.io/badge/🎓_MCA_@_SPPU-2024--2026-A855F7?style=flat-square&labelColor=0C1220" />
-<img src="https://komarev.com/ghpvc/?username=gaurav-nikam-ds&color=6366F1&style=flat-square&label=Profile+Views" />
+<img src="https://img.shields.io/badge/🎓_MCA_2026-SPPU-A855F7?style=flat-square&labelColor=0C1220" />
 
 </div>
 
 <br/>
 
+## 📈 Impact at a Glance
+
 <div align="center">
 
-| 🚀 Live Apps | 📁 Projects | 📊 Records Analyzed | 🏆 Certifications |
+| 7,043 | 100,000 | 20-day | 21 |
 |:---:|:---:|:---:|:---:|
-| **4** | **7** | **100K+** | **17** |
+| customers analysed; **1,769** flagged high-risk | patient records used to train a live diabetes-risk app | sales forecast built with Power BI and Python | deliverables tracked at VELOOP; **11/11** site tests passed |
 
 </div>
 
 <br/>
 
-## 🧠 About Me
+## 👋 About
 
-```python
-gaurav = {
-    "role"     : ["Data Analyst", "ML Engineer", "BI Developer"],
-    "education": "MCA @ Sinhgad Institute, SPPU Pune (2024–2026)",
-    "location" : "Pune, Maharashtra, India 🇮🇳",
-    "focus"    : "E-commerce & business analytics",
-    "belief"   : "No toy datasets. No notebooks-only work. Real decisions from real data.",
-}
+Fresher Data Analyst from Pune with an **MCA (SPPU, 2026)**. I take raw data, clean it, find the business story and ship it as a dashboard, forecast or live app. My focus is **e-commerce and business analytics**.
 
-print("✅ ready to ship value")
-```
+**Looking for:** entry-level Data Analyst, BI Analyst or MIS Analyst roles in Pune, Nashik or remote.
 
-<div align="center">
+<br/>
 
-```
-📥 Raw Data → 🧹 Clean & Prep → 🔍 EDA & Stats → 🤖 ML Model → 📊 Deploy & BI → ✅ Decision
-```
+## 💼 Experience
 
-</div>
+**Data Analysis Intern, VELOOP Rewards** | Oct 2026 – Nov 2026 | Remote
+- Built a **Data Readiness and Data Management Blueprint** and a live 25-section reviewer website (18 analysis sections and 7 interactive dashboard prototypes)
+- Profiled the supplied workbooks for missing values and duplicate IDs, defined KPIs and data quality guardrails, and documented a **90-field data dictionary**, ERD and pipeline design
+- Tracked **21 deliverables** and validated the site with a Playwright suite (**11/11 tests**) and a WCAG 2.1 accessibility scan. All data was simulated.
+- [Live site](https://velop-task01-submission.vercel.app/) · [Source](https://github.com/gaurav-nikam-ds/veloop-task01-data-analytics)
+
+**Data Analytics Virtual Job Simulation, Deloitte Australia (Forage)** | 2025
+- Built an interactive **Tableau dashboard** to investigate factory downtime by factory and device type
+- Used **Excel formulas** to classify employee equality scores (Fair, Unfair, Highly Discriminative)
 
 <br/>
 
 ## 🚀 Featured Projects
+
+Each card shows my role and the main finding. Click through for the full write-up.
 
 <!-- PROJECTS:START -->
 <table>
@@ -196,92 +193,17 @@ AI legal assistant giving free plain-language guidance on Indian law in English 
 ## 🛠️ Skills
 
 <!-- SKILLS:START -->
-<table width="100%"><tr>
-<td valign="top" width="50%">
-
-**Languages**
-
-`Python` ▰▰▰▰▰▰▰▰▱▱ 75%  
-`SQL` ▰▰▰▰▰▰▱▱▱▱ 60%  
-
-</td>
-<td valign="top" width="50%">
-
-**Libraries**
-
-`Pandas` ▰▰▰▰▰▰▰▰▱▱ 75%  
-`NumPy` ▰▰▰▰▰▰▰▱▱▱ 70%  
-
-</td>
-</tr><tr>
-<td valign="top" width="50%">
-
-**Visualization**
-
-`Power BI` ▰▰▰▰▰▰▰▱▱▱ 70%  
-`Tableau` ▰▰▰▰▱▱▱▱▱▱ 45%  
-`Matplotlib` ▰▰▰▰▰▰▱▱▱▱ 65%  
-
-</td>
-<td valign="top" width="50%">
-
-**Tools**
-
-`Excel` ▰▰▰▰▰▰▰▰▱▱ 75%  
-`Git / GitHub` ▰▰▰▰▰▰▱▱▱▱ 65%  
-
-</td>
-</tr></table>
+| Area | Tools |
+|:--|:--|
+| **Languages** | `Python` · `SQL (PostgreSQL)` · `DAX` |
+| **Data & ML** | `Pandas` · `NumPy` · `Scikit-learn` · `XGBoost` · `EDA` · `Forecasting (ETS)` |
+| **Visualization & BI** | `Power BI` · `Tableau` · `Excel` · `Matplotlib` · `Seaborn` |
+| **Apps & Tools** | `Streamlit` · `FastAPI` · `Flask` · `Git / GitHub` · `Jupyter` · `pgAdmin` |
 <!-- SKILLS:END -->
 
 <br/>
 
-## 🧰 Tech Stack
-
-<div align="center">
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-0067A0?style=for-the-badge&logo=xgboost&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![Tableau](https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-
-</div>
-
-<br/>
-
-## 📊 GitHub Activity
-
-<div align="center">
-
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=gaurav-nikam-ds&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&title_color=6366F1&icon_color=6366F1&text_color=C9D1D9&bg_color=0C1220" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=gaurav-nikam-ds&layout=compact&theme=tokyonight&hide_border=true&title_color=6366F1&text_color=C9D1D9&bg_color=0C1220" />
-
-<img width="70%" src="https://streak-stats.demolab.com?user=gaurav-nikam-ds&theme=tokyonight&hide_border=true&ring=6366F1&fire=6366F1&currStreakLabel=6366F1&background=0C1220&dates=6B7280&sideLabels=C9D1D9&sideNums=6366F1" />
-
-<img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=gaurav-nikam-ds&bg_color=0C1220&color=6366F1&line=6366F1&point=ffffff&area=true&hide_border=true" />
-
-<br/><br/>
-
-<!-- Generated nightly by .github/workflows/snake.yml -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gaurav-nikam-ds/gaurav-nikam-ds/output/dist/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gaurav-nikam-ds/gaurav-nikam-ds/output/dist/github-snake.svg" />
-  <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/gaurav-nikam-ds/gaurav-nikam-ds/output/dist/github-snake.svg" width="100%"/>
-</picture>
-
-</div>
-
-<br/>
-
-## 🏆 Certifications — 14 Total
+## 🏆 Certifications
 
 <!-- CERTS:START -->
 | Certificate | Issuer | Year |
@@ -320,18 +242,14 @@ AI legal assistant giving free plain-language guidance on Indian law in English 
 
 ## 🤝 Let's Connect
 
+I'm open to entry-level data roles. The best way to reach me is email or LinkedIn.
+
 <div align="center">
 
-**Available for:** Data Analyst · ML Engineer · BI Analyst roles · Pune & Remote
-
-<a href="https://gauravnikam.vercel.app"><img src="https://img.shields.io/badge/🌐_Portfolio-gauravnikam.vercel.app-6366F1?style=for-the-badge" /></a>
 <a href="mailto:gauravnikam072@gmail.com"><img src="https://img.shields.io/badge/✉_Email-gauravnikam072@gmail.com-EA4335?style=for-the-badge" /></a>
 <a href="https://www.linkedin.com/in/gaurav-nikam-ds"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" /></a>
-<a href="https://github.com/gaurav-nikam-ds"><img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github" /></a>
-<a href="https://www.kaggle.com/gnikam9211"><img src="https://img.shields.io/badge/Kaggle-Follow-20BEFF?style=for-the-badge&logo=kaggle" /></a>
+<a href="https://gauravnikam.vercel.app"><img src="https://img.shields.io/badge/🌐_Portfolio-gauravnikam.vercel.app-6366F1?style=for-the-badge" /></a>
 
-<br/><br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=90&section=footer" width="100%"/>
 
 </div>

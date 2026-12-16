@@ -71,20 +71,11 @@ def bar(level, width=10):
 def build_skills_section(skills):
     by_category = {}
     for s in skills:
-        by_category.setdefault(s["category"], []).append(s)
-
-    lines = ["<table width=\"100%\"><tr>"]
-    categories = list(by_category.items())
-    for i, (category, items) in enumerate(categories):
-        lines.append("<td valign=\"top\" width=\"50%\">\n")
-        lines.append(f"**{category}**\n")
-        for s in items:
-            lines.append(f"`{s['name']}` {bar(s['level'])} {s['level']}%  ")
-        lines.append("\n</td>")
-        if i % 2 == 1 and i != len(categories) - 1:
-            lines.append("</tr><tr>")
-    lines.append("</tr></table>")
-    return "\n".join(lines)
+        by_category.setdefault(s["category"], []).append(s["name"])
+    rows = ["| Area | Tools |", "|:--|:--|"]
+    for category, names in by_category.items():
+        rows.append(f"| **{category}** | " + " · ".join(f"`{n}`" for n in names) + " |")
+    return "\n".join(rows)
 
 
 def build_project_card(repo_name, override, repo_data):

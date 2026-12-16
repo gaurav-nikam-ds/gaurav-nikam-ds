@@ -65,7 +65,48 @@ def chip(x, y, label, fill=CHIP_BG, stroke=CHIP_BD, color=BODY, size=12):
             + text(x + 11, y + 17.5, label, size, color, 500)), w
 
 
+# Keep the original hero, impact cards and About heading unchanged.
+UPPER_ASSETS = {"hero.svg", "stats.svg", "title-impact.svg", "title-about.svg"}
+# Lower profile: deep teal/slate surfaces, readable cool-white text,
+# and distinct teal, gold, sky and mint accent families.
+LOWER_COLORS = {
+    "#0F172A": "#F0FAFA", "#334155": "#D0E4E6", "#64748B": "#B2CDD1",
+    "#DCE3EC": "#42656C", "#064E4B": "#14454C", "#F59E0B": "#FCD34D",
+    "#0F766E": "#5EEAD4", "#E3F5F1": "#153C3D", "#9ED8CD": "#376D68",
+    "#B45309": "#FCD34D", "#FEF3D7": "#3B3423", "#F5CC7A": "#806A3D",
+    "#0369A1": "#7DD3FC", "#E1F1FB": "#193746", "#8CC8EA": "#426B82",
+    "#15803D": "#86EFAC", "#E2F6E8": "#193D35", "#8FD3A8": "#467C65",
+}
+
+
+def lower_palette(content):
+    # Recolor white card surfaces without changing white text in headings.
+    content = re.sub(r'(<rect\b[^>]*?fill=")#FFFFFF(")', r'\g<1>#142F36\2', content)
+    # Keep the footer gradient deep enough for its light text.
+    gradient = {"#042F2E": "#0B242A", "#0B5F5A": "#12464B", "#0F766E": "#17645F"}
+    content = re.sub(r'stop-color="(#[0-9A-F]{6})"',
+                     lambda m: 'stop-color="' + gradient.get(m[1], m[1]) + '"', content)
+    return re.sub(r'#[0-9A-F]{6}\b', lambda m: LOWER_COLORS.get(m[0], m[0]), content)
+
+
+def action_buttons():
+    # Local SVGs work in GitHub-rendered Markdown without custom CSS or external badge services.
+    for name, label, bg, border, icon in [
+        ("source", "Source code", "#263F48", "#64858B",
+         '<path d="m11 13-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/>'),
+        ("live", "Live demo", "#0F766E", "#2DD4BF",
+         '<path d="M11 12H7v11h11v-4M15 11h8v8M23 11l-11 11"/>'),
+    ]:
+        body = (f'<rect x=".75" y=".75" width="132.5" height="32.5" rx="8" fill="{bg}" stroke="{border}" stroke-width="1.5"/>'
+                + f'<g fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{icon}</g>'
+                + text(30, 22, label, 13, "#FFFFFF", 700))
+        # Button colors are already optimized for contrast and are not recolored.
+        write(f"button-{name}.svg", svg(134, 34, body, label))
+
+
 def write(name, content):
+    if name not in UPPER_ASSETS and not name.startswith("button-"):
+        content = lower_palette(content)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write(content)
@@ -279,6 +320,7 @@ def main():
     certs(cfg["certifications"])
     education(cfg["education"])
     contact()
+    action_buttons()
     print("✅ assets/ regenerated")
 
 

@@ -146,6 +146,11 @@ def replace_section(content, marker, new_body):
     return new_content
 
 
+def action_link(url, kind, label):
+    return (f'<a href="{url}"><img src="assets/button-{kind}.svg" '
+            f'width="112" alt="{label}"/></a>')
+
+
 def build_project_grid(overrides):
     from build_assets import slug
     ordered = sorted(overrides.items(), key=lambda kv: kv[1].get("order", 999))
@@ -153,12 +158,12 @@ def build_project_grid(overrides):
     for repo_name, o in ordered:
         repo = o.get("repo", repo_name)
         src = f"https://github.com/{USERNAME}/{repo}"
-        links = f'<a href="{src}">Source code</a>'
+        links = action_link(src, "source", "Source code")
         if o.get("live_url"):
-            links = f'<a href="{o["live_url"]}"><b>▶ Live demo</b></a> &nbsp;·&nbsp; ' + links
+            links = action_link(o["live_url"], "live", "Live demo") + " " + links
         cells.append(
             f'<td width="50%" valign="top"><a href="{src}"><img src="assets/project-{slug(repo_name)}.svg" width="100%" alt="{o.get("title", repo)}"/></a>'
-            f'<br/><sub>{links}</sub><br/><br/></td>'
+            f'<br/><p align="center">{links}</p></td>'
         )
     rows = []
     for i in range(0, len(cells), 2):

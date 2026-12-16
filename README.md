@@ -10,125 +10,49 @@ MCA graduate focused on **e-commerce and business analytics**. I turn raw data i
 
 **Open to:** entry-level Data Analyst, BI Analyst or MIS Analyst roles in Pune, Nashik or remote.
 
-## Impact at a glance
+<img src="assets/title-impact.svg#gh-light-mode-only" width="100%" alt="Impact at a glance"/><img src="assets/title-impact-dark.svg#gh-dark-mode-only" width="100%" alt="Impact at a glance"/>
 
-| **7,043** | **100,000** | **20-day** | **21** |
-| :---: | :---: | :---: | :---: |
-| customers analysed in the churn project; 1,769 flagged high-risk | patient records used to train a live diabetes-risk app | sales forecast built with Power BI and Python | deliverables tracked at VELOOP; 11/11 site tests passed |
+<img src="assets/stats.svg#gh-light-mode-only" width="100%" alt="7,043: customers analysed in the churn project; 1,769 flagged high-risk; 100,000: patient records used to train a live diabetes-risk app; 20-day: sales forecast built with Power BI and Python; 21: deliverables tracked at VELOOP; 11/11 site tests passed"/><img src="assets/stats-dark.svg#gh-dark-mode-only" width="100%" alt="7,043: customers analysed in the churn project; 1,769 flagged high-risk; 100,000: patient records used to train a live diabetes-risk app; 20-day: sales forecast built with Power BI and Python; 21: deliverables tracked at VELOOP; 11/11 site tests passed"/>
 
-## Experience
 
-### Data Analysis Intern — VELOOP Rewards · Remote
+<img src="assets/title-experience.svg#gh-light-mode-only" width="100%" alt="Experience"/><img src="assets/title-experience-dark.svg#gh-dark-mode-only" width="100%" alt="Experience"/>
 
-*Oct 2026 – Nov 2026 · Internship*
+<img src="assets/experience.svg#gh-light-mode-only" width="100%" alt="Data Analysis Intern — VELOOP Rewards  ·  Remote, Oct 2026 – Nov 2026, INTERNSHIP. Built a Data Readiness and Data Management Blueprint and a live 25-section reviewer website (18 analysis sections, 7 interactive dashboard prototypes). Profiled the supplied workbooks for missing values and duplicate IDs; defined KPIs and data quality guardrails; documented a 90-field data dictionary, ERD and pipeline design. Tracked 21 deliverables and validated the site with a Playwright suite (11/11 tests) and a WCAG 2.1 accessibility scan. All data was simulated. | Data Analytics Virtual Job Simulation — Deloitte Australia  ·  Forage, 2025, SIMULATION. Built an interactive Tableau dashboard to investigate factory downtime by factory and device type. Used Excel formulas to classify employee equality scores (Fair, Unfair, Highly Discriminative) and assess compensation fairness."/><img src="assets/experience-dark.svg#gh-dark-mode-only" width="100%" alt="Data Analysis Intern — VELOOP Rewards  ·  Remote, Oct 2026 – Nov 2026, INTERNSHIP. Built a Data Readiness and Data Management Blueprint and a live 25-section reviewer website (18 analysis sections, 7 interactive dashboard prototypes). Profiled the supplied workbooks for missing values and duplicate IDs; defined KPIs and data quality guardrails; documented a 90-field data dictionary, ERD and pipeline design. Tracked 21 deliverables and validated the site with a Playwright suite (11/11 tests) and a WCAG 2.1 accessibility scan. All data was simulated. | Data Analytics Virtual Job Simulation — Deloitte Australia  ·  Forage, 2025, SIMULATION. Built an interactive Tableau dashboard to investigate factory downtime by factory and device type. Used Excel formulas to classify employee equality scores (Fair, Unfair, Highly Discriminative) and assess compensation fairness."/>
 
-- Built a Data Readiness and Data Management Blueprint and a live 25-section reviewer website (18 analysis sections, 7 interactive dashboard prototypes).
-- Profiled the supplied workbooks for missing values and duplicate IDs; defined KPIs and data quality guardrails; documented a 90-field data dictionary, ERD and pipeline design.
-- Tracked 21 deliverables and validated the site with a Playwright suite (11/11 tests) and a WCAG 2.1 accessibility scan. All data was simulated.
+**Internship project:** VELOOP Data Readiness Blueprint — 21 deliverables tracked, 90-field data dictionary, 11/11 browser tests passed.
+**Tools:** Data profiling · KPIs · Playwright · Vercel
 
-<a href="https://velop-task01-submission.vercel.app/"><img src="assets/button-live.svg#gh-light-mode-only" width="112" alt="Live demo"/><img src="assets/button-live-dark.svg#gh-dark-mode-only" width="112" alt="Live demo"/></a> <a href="https://github.com/gaurav-nikam-ds/veloop-task01-data-analytics"><img src="assets/button-source.svg#gh-light-mode-only" width="112" alt="Source code"/><img src="assets/button-source-dark.svg#gh-dark-mode-only" width="112" alt="Source code"/></a>
+<a href="https://velop-task01-submission.vercel.app/"><img src="assets/button-live.svg" width="112" alt="Live demo"/></a> <a href="https://github.com/gaurav-nikam-ds/veloop-task01-data-analytics"><img src="assets/button-source.svg" width="112" alt="Source code"/></a>
 
-### Data Analytics Virtual Job Simulation — Deloitte Australia · Forage
 
-*2025 · Virtual job simulation*
+<img src="assets/title-projects.svg#gh-light-mode-only" width="100%" alt="Featured analytics projects"/><img src="assets/title-projects-dark.svg#gh-dark-mode-only" width="100%" alt="Featured analytics projects"/>
 
-- Built an interactive Tableau dashboard to investigate factory downtime by factory and device type.
-- Used Excel formulas to classify employee equality scores (Fair, Unfair, Highly Discriminative) and assess compensation fairness.
+<table>
+<tr><td width="50%" valign="top"><img src="assets/project-customer-churn-prediction.svg#gh-light-mode-only" width="100%" alt="Customer Churn Prediction. Predicts which telecom customers will leave and why, with a live risk dashboard. Business result: 1,769 of 7,043 customers (25.1%) flagged high risk; month-to-month customers churn ~3x faster. Contribution: Solo: data cleaning, Scikit-learn model, FastAPI endpoint, Streamlit app and deployment. Tools: Python, Scikit-learn, FastAPI, Streamlit."/><img src="assets/project-customer-churn-prediction-dark.svg#gh-dark-mode-only" width="100%" alt="Customer Churn Prediction. Predicts which telecom customers will leave and why, with a live risk dashboard. Business result: 1,769 of 7,043 customers (25.1%) flagged high risk; month-to-month customers churn ~3x faster. Contribution: Solo: data cleaning, Scikit-learn model, FastAPI endpoint, Streamlit app and deployment. Tools: Python, Scikit-learn, FastAPI, Streamlit."/><p align="center"><a href="https://customer-churn-prediction-7dmchid9v9vkkyigyn3ivc.streamlit.app/"><img src="assets/button-live.svg" width="112" alt="Live demo"/></a> <a href="https://github.com/gaurav-nikam-ds/customer-churn-prediction"><img src="assets/button-source.svg" width="112" alt="Source code"/></a></p></td><td width="50%" valign="top"><img src="assets/project-superstore-powerbi-sales-forecast.svg#gh-light-mode-only" width="100%" alt="SuperStore Sales Dashboard &amp; Forecast. Power BI dashboard with Python EDA and a 20-day sales forecast for a retail chain. Business result: Tables sub-category looked profitable but was losing money; discounts above 20% destroy margin. Contribution: Solo: Python EDA, Power BI dashboard and DAX measures, 20-day forecast, written findings. Tools: Power BI, DAX, Python, Pandas."/><img src="assets/project-superstore-powerbi-sales-forecast-dark.svg#gh-dark-mode-only" width="100%" alt="SuperStore Sales Dashboard &amp; Forecast. Power BI dashboard with Python EDA and a 20-day sales forecast for a retail chain. Business result: Tables sub-category looked profitable but was losing money; discounts above 20% destroy margin. Contribution: Solo: Python EDA, Power BI dashboard and DAX measures, 20-day forecast, written findings. Tools: Power BI, DAX, Python, Pandas."/><p align="center"><a href="https://github.com/gaurav-nikam-ds/SuperStore-PowerBI-Sales-Forecast"><img src="assets/button-source.svg" width="112" alt="Source code"/></a></p></td></tr>
+<tr><td width="50%" valign="top"><img src="assets/project-trader-behavior-insights.svg#gh-light-mode-only" width="100%" alt="Trader Behavior Insights. Analysis of how Fear and Greed market sentiment changes crypto trader behaviour and profit. Business result: Discipline, not market sentiment, separates profitable traders. Contribution: Solo: merged and cleaned two datasets, engineered features, wrote the findings. Tools: Python, Pandas, Seaborn, Jupyter."/><img src="assets/project-trader-behavior-insights-dark.svg#gh-dark-mode-only" width="100%" alt="Trader Behavior Insights. Analysis of how Fear and Greed market sentiment changes crypto trader behaviour and profit. Business result: Discipline, not market sentiment, separates profitable traders. Contribution: Solo: merged and cleaned two datasets, engineered features, wrote the findings. Tools: Python, Pandas, Seaborn, Jupyter."/><p align="center"><a href="https://github.com/gaurav-nikam-ds/Trader-Behavior-Insights"><img src="assets/button-source.svg" width="112" alt="Source code"/></a></p></td><td width="50%" valign="top"><img src="assets/project-sql-practice.svg#gh-light-mode-only" width="100%" alt="SQL Practice &amp; E-commerce Analysis. PostgreSQL scripts answering real e-commerce business questions with joins, CASE, subqueries and window functions. Business result: Revenue, payment-method, repeat-customer and cancellation analysis across 3 tables. Contribution: Solo: wrote all SQL scripts and business-question write-ups. Tools: PostgreSQL, SQL, pgAdmin."/><img src="assets/project-sql-practice-dark.svg#gh-dark-mode-only" width="100%" alt="SQL Practice &amp; E-commerce Analysis. PostgreSQL scripts answering real e-commerce business questions with joins, CASE, subqueries and window functions. Business result: Revenue, payment-method, repeat-customer and cancellation analysis across 3 tables. Contribution: Solo: wrote all SQL scripts and business-question write-ups. Tools: PostgreSQL, SQL, pgAdmin."/><p align="center"><a href="https://github.com/gaurav-nikam-ds/sql-practice"><img src="assets/button-source.svg" width="112" alt="Source code"/></a></p></td></tr>
+</table>
 
-## Featured analytics projects
 
-### Customer Churn Prediction
+<img src="assets/title-additional.svg#gh-light-mode-only" width="100%" alt="Additional technical projects"/><img src="assets/title-additional-dark.svg#gh-dark-mode-only" width="100%" alt="Additional technical projects"/>
 
-Predicts which telecom customers will leave and why, with a live risk dashboard.
+<table>
+<tr><td width="50%" valign="top"><img src="assets/project-diabetes-prediction-app.svg#gh-light-mode-only" width="100%" alt="Diabetes Risk Predictor. Live ML web app that scores diabetes risk from 8 health inputs using XGBoost. Business result: Blood glucose and HbA1c, not BMI, drive the risk score (100,000 patient records). Contribution: Solo: data cleaning, XGBoost model, retraining script, Streamlit app and deployment. Tools: Python, XGBoost, Streamlit."/><img src="assets/project-diabetes-prediction-app-dark.svg#gh-dark-mode-only" width="100%" alt="Diabetes Risk Predictor. Live ML web app that scores diabetes risk from 8 health inputs using XGBoost. Business result: Blood glucose and HbA1c, not BMI, drive the risk score (100,000 patient records). Contribution: Solo: data cleaning, XGBoost model, retraining script, Streamlit app and deployment. Tools: Python, XGBoost, Streamlit."/><p align="center"><a href="https://diabetes-prediction-app-pro.streamlit.app/"><img src="assets/button-live.svg" width="112" alt="Live demo"/></a> <a href="https://github.com/gaurav-nikam-ds/diabetes-prediction-app"><img src="assets/button-source.svg" width="112" alt="Source code"/></a></p></td><td width="50%" valign="top"><img src="assets/project-lexai.svg#gh-light-mode-only" width="100%" alt="LexAI. AI legal assistant giving free plain-language guidance on Indian law in English and Hinglish. Business result: Classifiers at ~82% (category) and ~75% (risk) accuracy for IPC, BNS, CrPC and BNSS queries. Contribution: Solo (MCA final-year project): full ML pipeline, Flask app, Gemini fallback and deployment. Tools: Python, Flask, NLP, Gemini API."/><img src="assets/project-lexai-dark.svg#gh-dark-mode-only" width="100%" alt="LexAI. AI legal assistant giving free plain-language guidance on Indian law in English and Hinglish. Business result: Classifiers at ~82% (category) and ~75% (risk) accuracy for IPC, BNS, CrPC and BNSS queries. Contribution: Solo (MCA final-year project): full ML pipeline, Flask app, Gemini fallback and deployment. Tools: Python, Flask, NLP, Gemini API."/><p align="center"><a href="https://lexai-india.onrender.com/"><img src="assets/button-live.svg" width="112" alt="Live demo"/></a> <a href="https://github.com/gaurav-nikam-ds/LexAI"><img src="assets/button-source.svg" width="112" alt="Source code"/></a></p></td></tr>
+</table>
 
-**Result:** 1,769 of 7,043 customers (25.1%) flagged high risk; month-to-month customers churn ~3x faster  
-**My contribution:** Solo: data cleaning, Scikit-learn model, FastAPI endpoint, Streamlit app and deployment  
-**Tools:** `Python` · `Scikit-learn` · `FastAPI` · `Streamlit`
 
-<a href="https://customer-churn-prediction-7dmchid9v9vkkyigyn3ivc.streamlit.app/"><img src="assets/button-live.svg#gh-light-mode-only" width="112" alt="Live demo"/><img src="assets/button-live-dark.svg#gh-dark-mode-only" width="112" alt="Live demo"/></a> <a href="https://github.com/gaurav-nikam-ds/customer-churn-prediction"><img src="assets/button-source.svg#gh-light-mode-only" width="112" alt="Source code"/><img src="assets/button-source-dark.svg#gh-dark-mode-only" width="112" alt="Source code"/></a>
+<img src="assets/title-skills.svg#gh-light-mode-only" width="100%" alt="Technical skills"/><img src="assets/title-skills-dark.svg#gh-dark-mode-only" width="100%" alt="Technical skills"/>
 
-### SuperStore Sales Dashboard & Forecast
+<img src="assets/skills.svg#gh-light-mode-only" width="100%" alt="Languages: Python, SQL (PostgreSQL), DAX; Data &amp; ML: Pandas, NumPy, Scikit-learn, XGBoost, EDA, Forecasting (ETS); Visualization &amp; BI: Power BI, Tableau, Excel, Matplotlib, Seaborn; Apps &amp; Tools: Streamlit, FastAPI, Flask, Git / GitHub, Jupyter, pgAdmin"/><img src="assets/skills-dark.svg#gh-dark-mode-only" width="100%" alt="Languages: Python, SQL (PostgreSQL), DAX; Data &amp; ML: Pandas, NumPy, Scikit-learn, XGBoost, EDA, Forecasting (ETS); Visualization &amp; BI: Power BI, Tableau, Excel, Matplotlib, Seaborn; Apps &amp; Tools: Streamlit, FastAPI, Flask, Git / GitHub, Jupyter, pgAdmin"/>
 
-Power BI dashboard with Python EDA and a 20-day sales forecast for a retail chain.
 
-**Result:** Tables sub-category looked profitable but was losing money; discounts above 20% destroy margin  
-**My contribution:** Solo: Python EDA, Power BI dashboard and DAX measures, 20-day forecast, written findings  
-**Tools:** `Power BI` · `DAX` · `Python` · `Pandas`
+<img src="assets/title-education.svg#gh-light-mode-only" width="100%" alt="Education"/><img src="assets/title-education-dark.svg#gh-dark-mode-only" width="100%" alt="Education"/>
 
-<a href="https://github.com/gaurav-nikam-ds/SuperStore-PowerBI-Sales-Forecast"><img src="assets/button-source.svg#gh-light-mode-only" width="112" alt="Source code"/><img src="assets/button-source-dark.svg#gh-dark-mode-only" width="112" alt="Source code"/></a>
+<img src="assets/education.svg#gh-light-mode-only" width="100%" alt="MCA — Master of Computer Applications, Sinhgad Institute of Management, Pune (SPPU), 2024 – 2026, Completed; BBA-CA — Bachelor of Business Administration (Computer Applications), CMCS, Gangapur Road, Nashik (SPPU), 2021 – 2024, Completed"/><img src="assets/education-dark.svg#gh-dark-mode-only" width="100%" alt="MCA — Master of Computer Applications, Sinhgad Institute of Management, Pune (SPPU), 2024 – 2026, Completed; BBA-CA — Bachelor of Business Administration (Computer Applications), CMCS, Gangapur Road, Nashik (SPPU), 2021 – 2024, Completed"/>
 
-### Trader Behavior Insights
 
-Analysis of how Fear and Greed market sentiment changes crypto trader behaviour and profit.
+<img src="assets/title-certs.svg#gh-light-mode-only" width="100%" alt="Certifications"/><img src="assets/title-certs-dark.svg#gh-dark-mode-only" width="100%" alt="Certifications"/>
 
-**Result:** Discipline, not market sentiment, separates profitable traders  
-**My contribution:** Solo: merged and cleaned two datasets, engineered features, wrote the findings  
-**Tools:** `Python` · `Pandas` · `Seaborn` · `Jupyter`
-
-<a href="https://github.com/gaurav-nikam-ds/Trader-Behavior-Insights"><img src="assets/button-source.svg#gh-light-mode-only" width="112" alt="Source code"/><img src="assets/button-source-dark.svg#gh-dark-mode-only" width="112" alt="Source code"/></a>
-
-### SQL Practice & E-commerce Analysis
-
-PostgreSQL scripts answering real e-commerce business questions with joins, CASE, subqueries and window functions.
-
-**Result:** Revenue, payment-method, repeat-customer and cancellation analysis across 3 tables  
-**My contribution:** Solo: wrote all SQL scripts and business-question write-ups  
-**Tools:** `PostgreSQL` · `SQL` · `pgAdmin`
-
-<a href="https://github.com/gaurav-nikam-ds/sql-practice"><img src="assets/button-source.svg#gh-light-mode-only" width="112" alt="Source code"/><img src="assets/button-source-dark.svg#gh-dark-mode-only" width="112" alt="Source code"/></a>
-
-### VELOOP Data Readiness Blueprint
-
-Data readiness and data management blueprint delivered as a 25-section reviewer website (simulated data).
-
-**Result:** 21 deliverables tracked, 90-field data dictionary, 11/11 browser tests passed  
-**My contribution:** Data Analysis Intern: data profiling, KPIs, data dictionary, ERD, prototype dashboards and QA  
-**Tools:** `Data profiling` · `KPIs` · `Playwright` · `Vercel`
-
-<a href="https://velop-task01-submission.vercel.app/"><img src="assets/button-live.svg#gh-light-mode-only" width="112" alt="Live demo"/><img src="assets/button-live-dark.svg#gh-dark-mode-only" width="112" alt="Live demo"/></a> <a href="https://github.com/gaurav-nikam-ds/veloop-task01-data-analytics"><img src="assets/button-source.svg#gh-light-mode-only" width="112" alt="Source code"/><img src="assets/button-source-dark.svg#gh-dark-mode-only" width="112" alt="Source code"/></a>
-
-## Additional technical projects
-
-### Diabetes Risk Predictor
-
-Live ML web app that scores diabetes risk from 8 health inputs using XGBoost.
-
-**Result:** Blood glucose and HbA1c, not BMI, drive the risk score (100,000 patient records)  
-**My contribution:** Solo: data cleaning, XGBoost model, retraining script, Streamlit app and deployment  
-**Tools:** `Python` · `XGBoost` · `Streamlit`
-
-<a href="https://diabetes-prediction-app-pro.streamlit.app/"><img src="assets/button-live.svg#gh-light-mode-only" width="112" alt="Live demo"/><img src="assets/button-live-dark.svg#gh-dark-mode-only" width="112" alt="Live demo"/></a> <a href="https://github.com/gaurav-nikam-ds/diabetes-prediction-app"><img src="assets/button-source.svg#gh-light-mode-only" width="112" alt="Source code"/><img src="assets/button-source-dark.svg#gh-dark-mode-only" width="112" alt="Source code"/></a>
-
-### LexAI
-
-AI legal assistant giving free plain-language guidance on Indian law in English and Hinglish.
-
-**Result:** Classifiers at ~82% (category) and ~75% (risk) accuracy for IPC, BNS, CrPC and BNSS queries  
-**My contribution:** Solo (MCA final-year project): full ML pipeline, Flask app, Gemini fallback and deployment  
-**Tools:** `Python` · `Flask` · `NLP` · `Gemini API`
-
-<a href="https://lexai-india.onrender.com/"><img src="assets/button-live.svg#gh-light-mode-only" width="112" alt="Live demo"/><img src="assets/button-live-dark.svg#gh-dark-mode-only" width="112" alt="Live demo"/></a> <a href="https://github.com/gaurav-nikam-ds/LexAI"><img src="assets/button-source.svg#gh-light-mode-only" width="112" alt="Source code"/><img src="assets/button-source-dark.svg#gh-dark-mode-only" width="112" alt="Source code"/></a>
-
-## Technical skills
-
-- **Languages:** Python · SQL (PostgreSQL) · DAX
-- **Data & ML:** Pandas · NumPy · Scikit-learn · XGBoost · EDA · Forecasting (ETS)
-- **Visualization & BI:** Power BI · Tableau · Excel · Matplotlib · Seaborn
-- **Apps & Tools:** Streamlit · FastAPI · Flask · Git / GitHub · Jupyter · pgAdmin
-
-## Education
-
-**MCA — Master of Computer Applications**  
-Sinhgad Institute of Management, Pune (SPPU) · 2024 – 2026 · Completed
-
-**BBA-CA — Bachelor of Business Administration (Computer Applications)**  
-CMCS, Gangapur Road, Nashik (SPPU) · 2021 – 2024 · Completed
-
-## Certifications
-
-- **Associate Data Analyst in SQL** — DataCamp, 2026
-- **Introduction to Power BI** — DataCamp, 2026
-- **SQL (Basic, Intermediate, Advanced)** — HackerRank, 2026
+<img src="assets/certs-featured.svg#gh-light-mode-only" width="100%" alt="Associate Data Analyst in SQL — DataCamp, 2026; Introduction to Power BI — DataCamp, 2026; SQL (Basic, Intermediate, Advanced) — HackerRank, 2026"/><img src="assets/certs-featured-dark.svg#gh-dark-mode-only" width="100%" alt="Associate Data Analyst in SQL — DataCamp, 2026; Introduction to Power BI — DataCamp, 2026; SQL (Basic, Intermediate, Advanced) — HackerRank, 2026"/>
 
 <details>
 <summary>View 14 additional certifications and simulations</summary>
@@ -150,6 +74,5 @@ CMCS, Gangapur Road, Nashik (SPPU) · 2021 – 2024 · Completed
 
 </details>
 
-## Contact
 
-Open to entry-level data and business intelligence opportunities. [Email me](mailto:gauravnikam072@gmail.com) · [LinkedIn](https://www.linkedin.com/in/gaurav-nikam-ds) · [Portfolio](https://gauravnikam.vercel.app)
+<img src="assets/contact.svg#gh-light-mode-only" width="100%" alt="Let&#x27;s work together — open to Data Analyst, BI Analyst and MIS Analyst roles"/><img src="assets/contact-dark.svg#gh-dark-mode-only" width="100%" alt="Let&#x27;s work together — open to Data Analyst, BI Analyst and MIS Analyst roles"/>

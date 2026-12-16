@@ -77,11 +77,11 @@ LIGHT = {
 }
 DARK = {
     "#0F172A": "#F0F6FC", "#334155": "#CDD7DF", "#64748B": "#B2C1CB",
-    "#DCE3EC": "#34434A", "#064E4B": "#202D32", "#F59E0B": "#5EEAD4",
-    "#0F766E": "#5EEAD4", "#E3F5F1": "#173B3B", "#9ED8CD": "#386862",
-    "#B45309": "#E4C77A", "#FEF3D7": "#383224", "#F5CC7A": "#685B3C",
-    "#0369A1": "#8CCDE8", "#E1F1FB": "#203642", "#8CC8EA": "#3A596C",
-    "#15803D": "#9BDBB4", "#E2F6E8": "#21392F", "#8FD3A8": "#436852",
+    "#DCE3EC": "#46717D", "#064E4B": "#194E58", "#F59E0B": "#5EEAD4",
+    "#0F766E": "#5EEAD4", "#E3F5F1": "#1B4546", "#9ED8CD": "#4F7770",
+    "#B45309": "#E4C77A", "#FEF3D7": "#514632", "#F5CC7A": "#88744B",
+    "#0369A1": "#8CCDE8", "#E1F1FB": "#254B61", "#8CC8EA": "#4B7790",
+    "#15803D": "#9BDBB4", "#E2F6E8": "#254936", "#8FD3A8": "#54836A",
 }
 
 
@@ -89,7 +89,7 @@ def theme_svg(name, content, theme):
     if name == "hero.svg" and theme == "dark":
         return content  # retain the original dark hero exactly
     palette = LIGHT if theme == "light" else DARK
-    surface = "#F8FAFC" if theme == "light" else "#161B22"
+    surface = "#F8FAFC" if theme == "light" else "#193843"
     content = re.sub(r'(<rect\b[^>]*?fill=")#FFFFFF(")',
                      lambda m: m[1] + surface + m[2], content)
     if theme == "light" and name.startswith("title-"):
@@ -127,23 +127,17 @@ def write(name, content):
 
 
 def action_buttons():
-    # Matched badges with the same dimensions and link labels in both modes.
-    for theme in ("light", "dark"):
-        options = [
-            ("source", "Source code", "#F8FAFC" if theme == "light" else "#212B32",
-             "#7DA49B" if theme == "light" else "#54737A",
-             "#164E49" if theme == "light" else "#E2F1F0",
-             '<path d="m11 13-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/>'),
-            ("live", "Live demo", "#0F766E" if theme == "light" else "#115E59",
-             "#0F766E" if theme == "light" else "#2D8A80", "#FFFFFF",
-             '<path d="M11 12H7v11h11v-4M15 11h8v8M23 11l-11 11"/>'),
-        ]
-        for name, label, bg, border, color, icon in options:
-            body = (f'<rect x=".75" y=".75" width="132.5" height="32.5" rx="8" fill="{bg}" stroke="{border}" stroke-width="1.5"/>'
-                    + f'<g fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 0)">{icon}</g>'
-                    + text(34, 22, label, 13, color, 700))
-            suffix = "-dark" if theme == "dark" else ""
-            write_raw(f"button-{name}{suffix}.svg", svg(134, 34, body, label))
+    options = [
+        ("source", "Source code", "#34545F", "#63838B", "#FFFFFF",
+         '<path d="m11 13-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/>'),
+        ("live", "Live demo", "#0F766E", "#2D958A", "#FFFFFF",
+         '<path d="M11 12H7v11h11v-4M15 11h8v8M23 11l-11 11"/>'),
+    ]
+    for name, label, bg, border, color, icon in options:
+        body = (f'<rect x=".75" y=".75" width="132.5" height="32.5" rx="8" fill="{bg}" stroke="{border}" stroke-width="1.5"/>'
+                + f'<g fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 0)">{icon}</g>'
+                + text(34, 22, label, 13, color, 700))
+        write_raw(f"button-{name}.svg", svg(134, 34, body, label))
 
 
 def slug(name):
@@ -236,36 +230,35 @@ def experience(items):
 # ---------------------------------------------------------------- project cards
 def project_cards(overrides):
     ordered = sorted(overrides.items(), key=lambda kv: kv[1].get("order", 999))
-    for i, (repo, o) in enumerate(ordered, 1):
-        a = ACC[(i - 1) % 4]
-        W, H = 488, 376
+    for i, (repo, o) in enumerate(ordered):
+        a = ACC[i % 4]
+        W, H = 488, 338
         title = o.get("title", repo)
         body = (card(1, 1, W - 2, H - 2, 16)
-                + f'<rect x="24" y="1" width="{W - 48}" height="5" rx="2.5" fill="{a["m"]}"/>'
-                + text(26, 50, f"{i:02d}", 14, a["m"], 800, 'letter-spacing="2"'))
-        if o.get("live_url"):
-            c, w = chip(W - 26 - 66, 30, "LIVE", GREEN_BG, GREEN_BD, GREEN, 11)
-            body += c
-        for k, l in enumerate(wrap(title, 30)[:2]):
-            body += text(26, 90 + k * 28, l, 23, INK, 800)
-        yy = 90 + (len(wrap(title, 30)[:2]) - 1) * 28 + 28
-        d, n = lines_block(26, yy, wrap(o.get("description", ""), 58), 13, MUTED, 18, 400, 3)
-        body += d
-        yy += n * 18 + 14
-        body += text(26, yy, "MY ROLE", 10.5, a["m"], 800, 'letter-spacing="1.5"')
-        d, n = lines_block(26, yy + 18, wrap(o.get("role", ""), 62), 13, BODY, 18, 500, 3)
-        body += d
-        yy += 18 + n * 18 + 12
-        body += text(26, yy, "RESULT", 10.5, a["m"], 800, 'letter-spacing="1.5"')
-        d, n = lines_block(26, yy + 18, wrap(o.get("key_insight", ""), 62), 13, INK, 18, 700, 2)
-        body += d
-        x = 26
-        for s_ in o.get("stack", [])[:4]:
-            c, w = chip(x, H - 46, s_, a["bg"], a["bd"], a["m"], 11.5)
-            if x + w > W - 20:
+                + f'<rect x="22" y="1" width="{W - 44}" height="5" rx="2.5" fill="{a["m"]}"/>')
+        title_lines = wrap(title, 32)
+        for k, line in enumerate(title_lines):
+            body += text(24, 42 + k * 25, line, 22, INK, 800)
+        y = 42 + (len(title_lines) - 1) * 25 + 26
+        block, n = lines_block(24, y, wrap(o.get("description", ""), 62), 13, MUTED, 17, 400)
+        body += block
+        y += (n - 1) * 17 + 26
+        body += text(24, y, "BUSINESS RESULT", 10.5, a["m"], 800, 'letter-spacing="1.2"')
+        block, n = lines_block(24, y + 18, wrap(o.get("key_insight", ""), 61), 13, INK, 17, 700)
+        body += block
+        y += 18 + (n - 1) * 17 + 28
+        body += text(24, y, "CONTRIBUTION", 10.5, a["m"], 800, 'letter-spacing="1.2"')
+        block, n = lines_block(24, y + 18, wrap(o.get("role", ""), 62), 13, BODY, 17, 500)
+        body += block
+        x = 24
+        for skill in o.get("stack", []):
+            c, width = chip(x, H - 42, skill, a["bg"], a["bd"], a["m"], 11.5)
+            if x + width > W - 20:
                 break
             body += c
-            x += w + 8
+            x += width + 8
+        if y + 18 + (n - 1)*17 > H - 48:
+            raise ValueError(f"Project card text exceeds its layout: {repo}")
         write(f"project-{slug(repo)}.svg", svg(W, H, body, f"{title}. {o.get('key_insight', '')}"))
 
 
@@ -288,7 +281,7 @@ def skills(groups):
 
 
 # ---------------------------------------------------------------- certs
-def certs(items):
+def certs(items, asset="certs.svg"):
     W, colw = 1000, 488
     rows = (len(items) + 1) // 2
     H = rows * 62 + 4
@@ -306,7 +299,7 @@ def certs(items):
                  + f'<rect x="{x + 1}" y="{y + 10}" width="5" height="34" rx="2.5" fill="{a["m"]}"/>'
                  + text(x + 22, y + 24, name, 14, INK, 700)
                  + text(x + 22, y + 43, f'{c["issuer"]}  ·  {c["date"]}', 12, a["m"], 600))
-    write("certs.svg", svg(W, H, body, "Certifications: " + "; ".join(f'{c["name"]} ({c["issuer"]}, {c["date"]})' for c in items)))
+    write(asset, svg(W, H, body, "Certifications: " + "; ".join(f'{c["name"]} ({c["issuer"]}, {c["date"]})' for c in items)))
 
 
 # ---------------------------------------------------------------- education
@@ -328,12 +321,11 @@ def education(items):
 
 # ---------------------------------------------------------------- contact
 def contact():
-    W, H = 1000, 140
+    W, H = 1000, 112
     body = (f'<rect width="{W}" height="{H}" rx="16" fill="url(#hg)"/>'
             f'<rect x="40" y="30" width="48" height="4" rx="2" fill="{AMBER}"/>'
             + text(40, 70, "Let's work together", 30, "#FFFFFF", 800)
-            + text(40, 98, "Open to entry-level Data Analyst, BI Analyst and MIS Analyst roles", 15, "#CDEBE7", 500)
-            + text(40, 124, "gauravnikam072@gmail.com   ·   linkedin.com/in/gaurav-nikam-ds   ·   gauravnikam.vercel.app", 13.5, AMBER_L, 600))
+            + text(40, 94, "Open to entry-level Data Analyst, BI Analyst and MIS Analyst roles", 15, "#CDEBE7", 500))
     write("contact.svg", svg(W, H, body, "Contact: gauravnikam072@gmail.com, linkedin.com/in/gaurav-nikam-ds"))
 
 
@@ -341,7 +333,7 @@ def main():
     cfg = json.load(open("portfolio.json", encoding="utf-8"))
     hero()
     for n, l in [("impact", "Impact at a glance"), ("about", "About me"), ("experience", "Experience"),
-                 ("projects", "Featured projects"), ("skills", "Skills"), ("certs", "Certifications"),
+                 ("projects", "Featured analytics projects"), ("additional", "Additional technical projects"), ("skills", "Technical skills"), ("certs", "Certifications"),
                  ("education", "Education")]:
         section_title(n, l)
     stats(cfg["profile"]["stats_cards"])
@@ -352,6 +344,7 @@ def main():
         groups.setdefault(s["category"], []).append(s["name"])
     skills(list(groups.items()))
     certs(cfg["certifications"])
+    certs(cfg["certifications"][:3], "certs-featured.svg")
     education(cfg["education"])
     contact()
     action_buttons()

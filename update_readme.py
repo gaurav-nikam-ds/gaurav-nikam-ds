@@ -1,201 +1,170 @@
+"""Generate the recruiter-facing GitHub README from portfolio.json.
+
+The README uses native Markdown for content, with a theme-aware banner and
+action buttons. GitHub's own styling handles text and tables in both modes.
 """
-update_readme.py
-=================
-Regenerates the sections of README.md that live between
-<!-- SECTION:START --> ... <!-- SECTION:END --> markers, using
-portfolio.json as the single source of truth plus live data pulled
-from the GitHub API for each featured repo (description, topics,
-homepage, stars).
-
-Run locally:
-    GITHUB_TOKEN=xxxx python update_readme.py
-
-Run in Actions: see .github/workflows/update-readme.yml
-"""
-
 import json
 import os
-import re
-import sys
-
-import requests
+from html import escape
+from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "gaurav-nikam-ds")
-TOKEN = os.environ.get("GITHUB_TOKEN", "")
-
-HEADERS = {"Accept": "application/vnd.github.v3+json"}
-if TOKEN:
-    HEADERS["Authorization"] = f"token {TOKEN}"
-
-README_PATH = "README.md"
-CONFIG_PATH = "portfolio.json"
+CONFIG_PATH = Path("portfolio.json")
+README_PATH = Path("README.md")
 
 
-def load_config():
-    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
+def md(text):
+    """Escape table delimiters and collapse accidental line breaks."""
+    return str(text).replace("|", r"\|").replace("\n", " ")
 
 
-def get_repo_data(repo_name):
-    """Pull live description / topics / homepage / stars for a repo."""
-    url = f"https://api.github.com/repos/{USERNAME}/{repo_name}"
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=15)
-        if r.status_code == 200:
-            data = r.json()
-            return {
-                "description": data.get("description") or "No description yet.",
-                "homepage": data.get("homepage") or "",
-                "topics": data.get("topics", []),
-                "stars": data.get("stargazers_count", 0),
-                "url": data.get("html_url", f"https://github.com/{USERNAME}/{repo_name}"),
-            }
-        print(f"⚠️  Could not fetch {repo_name}: HTTP {r.status_code}", file=sys.stderr)
-    except requests.RequestException as e:
-        print(f"⚠️  Error fetching {repo_name}: {e}", file=sys.stderr)
-    return {
-        "description": "No description yet.",
-        "homepage": "",
-        "topics": [],
-        "stars": 0,
-        "url": f"https://github.com/{USERNAME}/{repo_name}",
-    }
-
-
-def bar(level, width=10):
-    """Render a level (0-100) as a block-character progress bar."""
-    filled = round((level / 100) * width)
-    return "▰" * filled + "▱" * (width - filled)
-
-
-def build_skills_section(skills):
-    by_category = {}
-    for s in skills:
-        by_category.setdefault(s["category"], []).append(s["name"])
-    rows = ["| Area | Tools |", "|:--|:--|"]
-    for category, names in by_category.items():
-        rows.append(f"| **{category}** | " + " · ".join(f"`{n}`" for n in names) + " |")
-    return "\n".join(rows)
-
-
-def build_project_card(repo_name, override, repo_data):
-    emoji = override.get("emoji", "📦")
-    title = override.get("title") or repo_name.replace("-", " ").title()
-    insight = override.get("key_insight", "")
-    live_url = override.get("live_url") or repo_data["homepage"]
-    tags = " ".join(f"`{t}`" for t in repo_data["topics"][:5]) or "`data-analysis`"
-    stars = f" · ⭐ {repo_data['stars']}" if repo_data["stars"] else ""
-
-    live_badge = ""
-    if live_url:
-        live_badge = (
-            f"[![Live App](https://img.shields.io/badge/▶%20LIVE%20DEMO-{title.replace(' ', '%20')}-6366F1"
-            f"?style=for-the-badge&logo=streamlit&logoColor=white)]({live_url})\n"
-        )
-
-    role_line = f"> 🙋 **My role:** {override['role']}\n\n" if override.get("role") else ""
-    return f"""<table>
-<tr><td width="100%">
-
-### {emoji} {title}{stars}
-
-{override.get("description") or repo_data['description']}
-
-{role_line}{live_badge}[![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)]({repo_data['url']})
-
-> 💡 **Key insight:** {insight}
-
-{tags}
-
-</td></tr>
-</table>
-"""
-
-
-def build_projects_section(overrides):
-    ordered = sorted(overrides.items(), key=lambda kv: kv[1].get("order", 999))
-    cards = []
-    for repo_name, override in ordered:
-        repo_data = get_repo_data(repo_name)
-        cards.append(build_project_card(repo_name, override, repo_data))
-    return "\n".join(cards)
-
-
-def build_certs_section(certs):
-    header = "| Certificate | Issuer | Year |\n|:---|:---:|:---:|\n"
-    rows = "\n".join(f"| {c['name']} | {c['issuer']} | {c['date']} |" for c in certs)
-    return header + rows
-
-
-def build_education_section(education):
-    header = "| Degree | Institution | Year | Status |\n|:---|:---|:---:|:---:|\n"
-    rows = "\n".join(
-        f"| **{e['degree']}** | {e['institution']} | {e['year']} | {e['status']} |"
-        for e in education
+def themed_image(name, width, label):
+    label = escape(label, quote=True)
+    return (
+        f'<img src="assets/{name}.svg#gh-light-mode-only" width="{width}" alt="{label}"/>'
+        f'<img src="assets/{name}-dark.svg#gh-dark-mode-only" width="{width}" alt="{label}"/>'
     )
-    return header + rows
-
-
-def replace_section(content, marker, new_body):
-    pattern = rf"(<!-- {marker}:START -->)(.*?)(<!-- {marker}:END -->)"
-    replacement = f"\\1\n{new_body}\n\\3"
-    new_content, count = re.subn(pattern, replacement, content, flags=re.DOTALL)
-    if count == 0:
-        print(f"⚠️  Marker '{marker}' not found in README.md — skipped.", file=sys.stderr)
-        return content
-    return new_content
-
-
-def themed_image(asset, width, label):
-    light = f"assets/{asset}.svg#gh-light-mode-only"
-    dark = f"assets/{asset}-dark.svg#gh-dark-mode-only"
-    return (f'<img src="{light}" width="{width}" alt="{label}"/>'
-            f'<img src="{dark}" width="{width}" alt="{label}"/>')
 
 
 def action_link(url, kind, label):
-    return f'<a href="{url}">{themed_image("button-" + kind, "112", label)}</a>'
+    return f'<a href="{escape(url, quote=True)}">{themed_image("button-" + kind, "112", label)}</a>'
 
 
-def build_project_grid(overrides):
-    from build_assets import slug
+def project_links(repo, entry):
+    source = action_link(f"https://github.com/{USERNAME}/{repo}", "source", "Source code")
+    if entry.get("live_url"):
+        return action_link(entry["live_url"], "live", "Live demo") + " " + source
+    return source
+
+
+def project_entry(name, entry):
+    title = entry.get("title", name)
+    repo = entry.get("repo", name)
+    stack = " · ".join(f"`{s}`" for s in entry.get("stack", []))
+    return "\n".join([
+        f"### {title}",
+        "",
+        entry.get("description", ""),
+        "",
+        f"**Result:** {entry.get('key_insight', '')}  ",
+        f"**My contribution:** {entry.get('role', '')}  ",
+        f"**Tools:** {stack}",
+        "",
+        project_links(repo, entry),
+        "",
+    ])
+
+
+def experience_section(items, overrides):
+    lines = ["## Experience", ""]
+    for entry in items:
+        lines += [f"### {entry['role']} — {entry['org'].replace('  ·  ', ' · ')}",
+                  "", f"*{entry['date']} · {'Internship' if entry.get('tag') == 'INTERNSHIP' else 'Virtual job simulation'}*", ""]
+        lines.extend(f"- {bullet}" for bullet in entry["bullets"])
+        if entry.get("tag") == "INTERNSHIP":
+            veloop = overrides.get("VELOOP-Task01-Data-Analytics")
+            if veloop:
+                lines += ["", project_links(veloop.get("repo", "veloop-task01-data-analytics"), veloop)]
+        lines.append("")
+    return lines
+
+
+def build_project_sections(overrides):
     ordered = sorted(overrides.items(), key=lambda kv: kv[1].get("order", 999))
-    cells = []
-    for repo_name, o in ordered:
-        repo = o.get("repo", repo_name)
-        src = f"https://github.com/{USERNAME}/{repo}"
-        links = action_link(src, "source", "Source code")
-        if o.get("live_url"):
-            links = action_link(o["live_url"], "live", "Live demo") + " " + links
-        cells.append(
-            f'<td width="50%" valign="top"><a href="{src}">{themed_image("project-" + slug(repo_name), "100%", o.get("title", repo))}</a>'
-            f'<br/><p align="center">{links}</p></td>'
-        )
-    rows = []
-    for i in range(0, len(cells), 2):
-        pair = cells[i:i + 2]
-        if len(pair) == 1:
-            pair.append('<td width="50%"></td>')
-        rows.append("<tr>" + "".join(pair) + "</tr>")
-    return "<table>\n" + "\n".join(rows) + "\n</table>"
+    secondary = {"diabetes-prediction-app", "LexAI"}
+    primary = [(name, data) for name, data in ordered if name not in secondary]
+    other = [(name, data) for name, data in ordered if name in secondary]
+    lines = ["## Featured analytics projects", ""]
+    for name, entry in primary:
+        lines += [project_entry(name, entry)]
+    if other:
+        lines += ["## Additional technical projects", ""]
+        for name, entry in other:
+            lines += [project_entry(name, entry)]
+    return lines
+
+
+def certification_section(items):
+    # Put the most relevant qualifications first without losing any other entries.
+    priority = {"Associate Data Analyst in SQL", "Introduction to Power BI", "SQL (Basic, Intermediate, Advanced)"}
+    featured = [c for c in items if c["name"] in priority]
+    other = [c for c in items if c["name"] not in priority]
+    lines = ["## Certifications", ""]
+    for c in featured:
+        lines.append(f"- **{c['name']}** — {c['issuer']}, {c['date']}")
+    if other:
+        lines += ["", "<details>", f"<summary>View {len(other)} additional certifications and simulations</summary>", ""]
+        for c in other:
+            lines.append(f"- {c['name']} — {c['issuer']}, {c['date']}")
+        lines += ["", "</details>"]
+    lines.append("")
+    return lines
+
+
+def build_readme(config):
+    p = config["profile"]
+    social = p["social"]
+    links = [
+        ("Portfolio", social["portfolio"]),
+        ("LinkedIn", social["linkedin"]),
+        ("Email", "mailto:" + p["email"]),
+        ("Kaggle", social["kaggle"]),
+    ]
+    link_row = " &nbsp;·&nbsp; ".join(f'<a href="{escape(url, quote=True)}">{label}</a>' for label, url in links)
+    lines = [
+        '<div align="center">',
+        "",
+        themed_image("hero", "100%", f"{p['name']}, Data Analyst: SQL, Python, Power BI, Excel"),
+        "",
+        f"<p>{link_row}</p>",
+        "",
+        "</div>",
+        "",
+        "MCA graduate focused on **e-commerce and business analytics**. I turn raw data into business insights through SQL, Python, Power BI, Excel, dashboards, forecasts and live apps.",
+        "",
+        "**Open to:** entry-level Data Analyst, BI Analyst or MIS Analyst roles in Pune, Nashik or remote.",
+        "",
+        "## Impact at a glance",
+        "",
+    ]
+    stats = p["stats_cards"]
+    lines += [
+        "| " + " | ".join(f"**{md(number)}**" for number, _ in stats) + " |",
+        "| " + " | ".join(":---:" for _ in stats) + " |",
+        "| " + " | ".join(md(label) for _, label in stats) + " |",
+        "",
+    ]
+    lines += experience_section(config["experience"], config["project_overrides"])
+    lines += build_project_sections(config["project_overrides"])
+    lines += ["## Technical skills", ""]
+    groups = {}
+    for skill in config["skills"]:
+        groups.setdefault(skill["category"], []).append(skill["name"])
+    for category, names in groups.items():
+        lines.append(f"- **{category}:** " + " · ".join(names))
+    lines += ["", "## Education", ""]
+    for e in config["education"]:
+        lines += [f"**{e['degree']}**  ", f"{e['institution']} · {e['year']} · {e['status']}", ""]
+    lines += certification_section(config["certifications"])
+    lines += [
+        "## Contact",
+        "",
+        f"Open to entry-level data and business intelligence opportunities. [Email me](mailto:{p['email']}) · [LinkedIn]({social['linkedin']}) · [Portfolio]({social['portfolio']})",
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def main():
+    # The header and actions are the only custom graphics referenced by README.
+    # All text-heavy sections use GitHub-native Markdown for responsive rendering.
     import build_assets
-    build_assets.main()
-    config = load_config()
-
-    with open(README_PATH, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    content = replace_section(content, "PROJECTS", build_project_grid(config["project_overrides"]))
-
-    with open(README_PATH, "w", encoding="utf-8") as f:
-        f.write(content)
-
-    print("✅ README.md and assets/ updated from portfolio.json.")
+    build_assets.hero()
+    build_assets.action_buttons()
+    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    README_PATH.write_text(build_readme(config), encoding="utf-8")
+    print("README and theme-aware header/buttons regenerated.")
 
 
 if __name__ == "__main__":
-    print(f"🔄 Updating README for {USERNAME}...")
     main()

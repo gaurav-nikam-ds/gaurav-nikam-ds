@@ -19,7 +19,7 @@
       "github": "https://github.com/gaurav-nikam-ds"
     },
     "quick_stats": {
-      "live_apps": "3+",
+      "live_apps": "4",
       "projects": "7",
       "records_analyzed": "100K+",
       "certifications": "17"
@@ -174,41 +174,65 @@
     }
   ],
   "project_overrides": {
-    "LexAI": {
-      "emoji": "⚖️",
-      "key_insight": "Free, plain-language legal guidance on IPC/BNS/CrPC/BNSS for any Indian citizen",
-      "live_url": "https://lexai-india.onrender.com/",
-      "order": 1
-    },
     "customer-churn-prediction": {
+      "title": "Customer Churn Prediction",
       "emoji": "📉",
-      "key_insight": "Month-to-month customers churn 3x faster than annual holders",
-      "order": 2
-    },
-    "diabetes-prediction-app": {
-      "emoji": "🩺",
-      "key_insight": "HbA1c alone predicts diabetes better than BMI + age combined",
-      "order": 3
+      "order": 1,
+      "description": "Predicts which telecom customers will leave and why, with a live risk dashboard.",
+      "role": "Solo: data cleaning, Scikit-learn model, FastAPI endpoint, Streamlit app and deployment",
+      "key_insight": "1,769 of 7,043 customers (25.1%) flagged high risk; month-to-month customers churn ~3x faster",
+      "live_url": "https://customer-churn-prediction-7dmchid9v9vkkyigyn3ivc.streamlit.app/"
     },
     "SuperStore-PowerBI-Sales-Forecast": {
+      "title": "SuperStore Sales Dashboard & Forecast",
       "emoji": "📊",
-      "key_insight": "Tables sub-category looked profitable but was secretly losing money",
-      "order": 4
+      "order": 2,
+      "description": "Power BI dashboard with Python EDA and a 20-day sales forecast for a retail chain.",
+      "role": "Solo: Python EDA, Power BI dashboard and DAX measures, 20-day forecast, written findings",
+      "key_insight": "Tables sub-category looked profitable but was losing money; discounts above 20% destroy margin"
     },
     "Trader-Behavior-Insights": {
+      "title": "Trader Behavior Insights",
       "emoji": "📈",
-      "key_insight": "Discipline — not market sentiment — separates profitable traders",
-      "order": 5
+      "order": 3,
+      "description": "Analysis of how Fear and Greed market sentiment changes crypto trader behaviour and profit.",
+      "role": "Solo: merged and cleaned two datasets, engineered features, wrote the findings",
+      "key_insight": "Discipline, not market sentiment, separates profitable traders"
     },
     "sql-practice": {
+      "title": "SQL Practice & E-commerce Analysis",
       "emoji": "🗄️",
-      "key_insight": "Interview-grade SQL: window functions, CTEs, and query optimization",
-      "order": 6
+      "order": 4,
+      "description": "PostgreSQL scripts answering real e-commerce business questions with joins, CASE, subqueries and window functions.",
+      "role": "Solo: wrote all SQL scripts and business-question write-ups",
+      "key_insight": "Revenue, payment-method, repeat-customer and cancellation analysis across 3 tables"
     },
     "VELOOP-Task01-Data-Analytics": {
+      "title": "VELOOP Data Readiness Blueprint",
       "emoji": "🧭",
-      "key_insight": "Data readiness blueprint: 21 deliverables, 25-section reviewer site, 11/11 browser tests (simulated data)",
-      "order": 7
+      "order": 5,
+      "description": "Data readiness and data management blueprint delivered as a 25-section reviewer website (simulated data).",
+      "role": "Data Analysis Intern: data profiling, KPIs, data dictionary, ERD, prototype dashboards and QA",
+      "key_insight": "21 deliverables tracked, 90-field data dictionary, 11/11 browser tests passed",
+      "live_url": "https://velop-task01-submission.vercel.app/"
+    },
+    "diabetes-prediction-app": {
+      "title": "Diabetes Risk Predictor",
+      "emoji": "🩺",
+      "order": 6,
+      "description": "Live ML web app that scores diabetes risk from 8 health inputs using XGBoost.",
+      "role": "Solo: data cleaning, XGBoost model, retraining script, Streamlit app and deployment",
+      "key_insight": "Blood glucose and HbA1c, not BMI, drive the risk score (100,000 patient records)",
+      "live_url": "https://diabetes-prediction-app-pro.streamlit.app/"
+    },
+    "LexAI": {
+      "title": "LexAI",
+      "emoji": "⚖️",
+      "order": 7,
+      "description": "AI legal assistant giving free plain-language guidance on Indian law in English and Hinglish.",
+      "role": "Solo (MCA final-year project): full ML pipeline, Flask app, Gemini fallback and deployment",
+      "key_insight": "Classifiers at ~82% (category) and ~75% (risk) accuracy for IPC, BNS, CrPC and BNSS queries",
+      "live_url": "https://lexai-india.onrender.com/"
     }
   },
   "hidden_repos": [

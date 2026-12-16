@@ -89,7 +89,7 @@ def build_skills_section(skills):
 
 def build_project_card(repo_name, override, repo_data):
     emoji = override.get("emoji", "📦")
-    title = repo_name.replace("-", " ").title()
+    title = override.get("title") or repo_name.replace("-", " ").title()
     insight = override.get("key_insight", "")
     live_url = override.get("live_url") or repo_data["homepage"]
     tags = " ".join(f"`{t}`" for t in repo_data["topics"][:5]) or "`data-analysis`"
@@ -102,14 +102,15 @@ def build_project_card(repo_name, override, repo_data):
             f"?style=for-the-badge&logo=streamlit&logoColor=white)]({live_url})\n"
         )
 
+    role_line = f"> 🙋 **My role:** {override['role']}\n\n" if override.get("role") else ""
     return f"""<table>
 <tr><td width="100%">
 
 ### {emoji} {title}{stars}
 
-{repo_data['description']}
+{override.get("description") or repo_data['description']}
 
-{live_badge}[![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)]({repo_data['url']})
+{role_line}{live_badge}[![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)]({repo_data['url']})
 
 > 💡 **Key insight:** {insight}
 

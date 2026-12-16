@@ -26,7 +26,7 @@
 
 | 🚀 Live Apps | 📁 Projects | 📊 Records Analyzed | 🏆 Certifications |
 |:---:|:---:|:---:|:---:|
-| **3+** | **6** | **100K+** | **14** |
+| **4** | **7** | **100K+** | **17** |
 
 </div>
 
@@ -62,31 +62,16 @@ print("✅ ready to ship value")
 <table>
 <tr><td width="100%">
 
-### ⚖️ Lexai
-
-No description yet.
-
-[![Live App](https://img.shields.io/badge/▶%20LIVE%20DEMO-Lexai-6366F1?style=for-the-badge&logo=streamlit&logoColor=white)](https://lexai-india.onrender.com/)
-[![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)](https://github.com/gaurav-nikam-ds/LexAI)
-
-> 💡 **Key insight:** Free, plain-language legal guidance on IPC/BNS/CrPC/BNSS for any Indian citizen
-
-`data-analysis`
-
-</td></tr>
-</table>
-
-<table>
-<tr><td width="100%">
-
 ### 📉 Customer Churn Prediction
 
-End-to-end ML system predicting telecom customer churn | Streamlit dashboard | Live deployed
+Predicts which telecom customers will leave and why, with a live risk dashboard.
+
+> 🙋 **My role:** Solo: data cleaning, Scikit-learn model, FastAPI endpoint, Streamlit app and deployment
 
 [![Live App](https://img.shields.io/badge/▶%20LIVE%20DEMO-Customer%20Churn%20Prediction-6366F1?style=for-the-badge&logo=streamlit&logoColor=white)](https://customer-churn-prediction-7dmchid9v9vkkyigyn3ivc.streamlit.app/)
 [![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)](https://github.com/gaurav-nikam-ds/customer-churn-prediction)
 
-> 💡 **Key insight:** Month-to-month customers churn 3x faster than annual holders
+> 💡 **Key insight:** 1,769 of 7,043 customers (25.1%) flagged high risk; month-to-month customers churn ~3x faster
 
 `churn-prediction` `data-science` `logistic-regression` `machine-learning` `python`
 
@@ -96,30 +81,15 @@ End-to-end ML system predicting telecom customer churn | Streamlit dashboard | L
 <table>
 <tr><td width="100%">
 
-### 🩺 Diabetes Prediction App
+### 📊 SuperStore Sales Dashboard & Forecast
 
-Live Streamlit app predicting diabetes risk using XGBoost — deployed on Streamlit Cloud
+Power BI dashboard with Python EDA and a 20-day sales forecast for a retail chain.
 
-[![Live App](https://img.shields.io/badge/▶%20LIVE%20DEMO-Diabetes%20Prediction%20App-6366F1?style=for-the-badge&logo=streamlit&logoColor=white)](https://diabetes-prediction-app-pro.streamlit.app/)
-[![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)](https://github.com/gaurav-nikam-ds/diabetes-prediction-app)
-
-> 💡 **Key insight:** HbA1c alone predicts diabetes better than BMI + age combined
-
-`data-science` `deployed` `diabetes-prediction` `healthcare` `machine-learning`
-
-</td></tr>
-</table>
-
-<table>
-<tr><td width="100%">
-
-### 📊 Superstore Powerbi Sales Forecast
-
-Power BI dashboard + Python EDA revealing profit leaks and regional performance | 20-day sales forecasting
+> 🙋 **My role:** Solo: Python EDA, Power BI dashboard and DAX measures, 20-day forecast, written findings
 
 [![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)](https://github.com/gaurav-nikam-ds/SuperStore-PowerBI-Sales-Forecast)
 
-> 💡 **Key insight:** Tables sub-category looked profitable but was secretly losing money
+> 💡 **Key insight:** Tables sub-category looked profitable but was losing money; discounts above 20% destroy margin
 
 `business-intelligence` `dashboard` `data-analysis` `dax` `power-bi`
 
@@ -131,11 +101,13 @@ Power BI dashboard + Python EDA revealing profit leaks and regional performance 
 
 ### 📈 Trader Behavior Insights
 
-Behavioral analysis of crypto traders under Fear vs Greed market conditions using real Hyperliquid data
+Analysis of how Fear and Greed market sentiment changes crypto trader behaviour and profit.
+
+> 🙋 **My role:** Solo: merged and cleaned two datasets, engineered features, wrote the findings
 
 [![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)](https://github.com/gaurav-nikam-ds/Trader-Behavior-Insights)
 
-> 💡 **Key insight:** Discipline — not market sentiment — separates profitable traders
+> 💡 **Key insight:** Discipline, not market sentiment, separates profitable traders
 
 `behavior-analysis` `bitcoin` `data-analysis` `fear-and-greed` `market-sentiment`
 
@@ -145,13 +117,15 @@ Behavioral analysis of crypto traders under Fear vs Greed market conditions usin
 <table>
 <tr><td width="100%">
 
-### 🗄️ Sql Practice
+### 🗄️ SQL Practice & E-commerce Analysis
 
-No description yet.
+PostgreSQL scripts answering real e-commerce business questions with joins, CASE, subqueries and window functions.
+
+> 🙋 **My role:** Solo: wrote all SQL scripts and business-question write-ups
 
 [![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)](https://github.com/gaurav-nikam-ds/sql-practice)
 
-> 💡 **Key insight:** Interview-grade SQL: window functions, CTEs, and query optimization
+> 💡 **Key insight:** Revenue, payment-method, repeat-customer and cancellation analysis across 3 tables
 
 `data-analysis`
 
@@ -161,14 +135,54 @@ No description yet.
 <table>
 <tr><td width="100%">
 
-### 🧭 Veloop Task01 Data Analytics
+### 🧭 VELOOP Data Readiness Blueprint
 
-VELOOP Rewards Product Analytics and Data Management
+Data readiness and data management blueprint delivered as a 25-section reviewer website (simulated data).
 
-[![Live App](https://img.shields.io/badge/▶%20LIVE%20DEMO-Veloop%20Task01%20Data%20Analytics-6366F1?style=for-the-badge&logo=streamlit&logoColor=white)](https://veloop-task01-data-analytics.vercel.app)
+> 🙋 **My role:** Data Analysis Intern: data profiling, KPIs, data dictionary, ERD, prototype dashboards and QA
+
+[![Live App](https://img.shields.io/badge/▶%20LIVE%20DEMO-VELOOP%20Data%20Readiness%20Blueprint-6366F1?style=for-the-badge&logo=streamlit&logoColor=white)](https://velop-task01-submission.vercel.app/)
 [![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)](https://github.com/gaurav-nikam-ds/VELOOP-Task01-Data-Analytics)
 
-> 💡 **Key insight:** Data readiness blueprint: 21 deliverables, 25-section reviewer site, 11/11 browser tests (simulated data)
+> 💡 **Key insight:** 21 deliverables tracked, 90-field data dictionary, 11/11 browser tests passed
+
+`data-analysis`
+
+</td></tr>
+</table>
+
+<table>
+<tr><td width="100%">
+
+### 🩺 Diabetes Risk Predictor
+
+Live ML web app that scores diabetes risk from 8 health inputs using XGBoost.
+
+> 🙋 **My role:** Solo: data cleaning, XGBoost model, retraining script, Streamlit app and deployment
+
+[![Live App](https://img.shields.io/badge/▶%20LIVE%20DEMO-Diabetes%20Risk%20Predictor-6366F1?style=for-the-badge&logo=streamlit&logoColor=white)](https://diabetes-prediction-app-pro.streamlit.app/)
+[![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)](https://github.com/gaurav-nikam-ds/diabetes-prediction-app)
+
+> 💡 **Key insight:** Blood glucose and HbA1c, not BMI, drive the risk score (100,000 patient records)
+
+`data-science` `deployed` `diabetes-prediction` `healthcare` `machine-learning`
+
+</td></tr>
+</table>
+
+<table>
+<tr><td width="100%">
+
+### ⚖️ LexAI
+
+AI legal assistant giving free plain-language guidance on Indian law in English and Hinglish.
+
+> 🙋 **My role:** Solo (MCA final-year project): full ML pipeline, Flask app, Gemini fallback and deployment
+
+[![Live App](https://img.shields.io/badge/▶%20LIVE%20DEMO-LexAI-6366F1?style=for-the-badge&logo=streamlit&logoColor=white)](https://lexai-india.onrender.com/)
+[![GitHub](https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github)](https://github.com/gaurav-nikam-ds/LexAI)
+
+> 💡 **Key insight:** Classifiers at ~82% (category) and ~75% (risk) accuracy for IPC, BNS, CrPC and BNSS queries
 
 `data-analysis`
 

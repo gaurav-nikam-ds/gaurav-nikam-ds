@@ -146,21 +146,43 @@ def replace_section(content, marker, new_body):
     return new_content
 
 
+def build_project_grid(overrides):
+    from build_assets import slug
+    ordered = sorted(overrides.items(), key=lambda kv: kv[1].get("order", 999))
+    cells = []
+    for repo_name, o in ordered:
+        repo = o.get("repo", repo_name)
+        src = f"https://github.com/{USERNAME}/{repo}"
+        links = f'<a href="{src}">Source code</a>'
+        if o.get("live_url"):
+            links = f'<a href="{o["live_url"]}"><b>▶ Live demo</b></a> &nbsp;·&nbsp; ' + links
+        cells.append(
+            f'<td width="50%" valign="top"><a href="{src}"><img src="assets/project-{slug(repo_name)}.svg" width="100%" alt="{o.get("title", repo)}"/></a>'
+            f'<br/><sub>{links}</sub><br/><br/></td>'
+        )
+    rows = []
+    for i in range(0, len(cells), 2):
+        pair = cells[i:i + 2]
+        if len(pair) == 1:
+            pair.append('<td width="50%"></td>')
+        rows.append("<tr>" + "".join(pair) + "</tr>")
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
+
+
 def main():
+    import build_assets
+    build_assets.main()
     config = load_config()
 
     with open(README_PATH, "r", encoding="utf-8") as f:
         content = f.read()
 
-    content = replace_section(content, "SKILLS", build_skills_section(config["skills"]))
-    content = replace_section(content, "PROJECTS", build_projects_section(config["project_overrides"]))
-    content = replace_section(content, "CERTS", build_certs_section(config["certifications"]))
-    content = replace_section(content, "EDUCATION", build_education_section(config["education"]))
+    content = replace_section(content, "PROJECTS", build_project_grid(config["project_overrides"]))
 
     with open(README_PATH, "w", encoding="utf-8") as f:
         f.write(content)
 
-    print("✅ README.md updated from portfolio.json + live GitHub data.")
+    print("✅ README.md and assets/ updated from portfolio.json.")
 
 
 if __name__ == "__main__":

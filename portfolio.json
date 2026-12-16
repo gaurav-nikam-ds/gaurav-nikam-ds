@@ -23,7 +23,25 @@
       "projects": "7",
       "records_analyzed": "100K+",
       "certifications": "17"
-    }
+    },
+    "stats_cards": [
+      [
+        "7,043",
+        "customers analysed in the churn project; 1,769 flagged high-risk"
+      ],
+      [
+        "100,000",
+        "patient records used to train a live diabetes-risk app"
+      ],
+      [
+        "20-day",
+        "sales forecast built with Power BI and Python"
+      ],
+      [
+        "21",
+        "deliverables tracked at VELOOP; 11/11 site tests passed"
+      ]
+    ]
   },
   "skills": [
     {
@@ -236,7 +254,13 @@
       "description": "Predicts which telecom customers will leave and why, with a live risk dashboard.",
       "role": "Solo: data cleaning, Scikit-learn model, FastAPI endpoint, Streamlit app and deployment",
       "key_insight": "1,769 of 7,043 customers (25.1%) flagged high risk; month-to-month customers churn ~3x faster",
-      "live_url": "https://customer-churn-prediction-7dmchid9v9vkkyigyn3ivc.streamlit.app/"
+      "live_url": "https://customer-churn-prediction-7dmchid9v9vkkyigyn3ivc.streamlit.app/",
+      "stack": [
+        "Python",
+        "Scikit-learn",
+        "FastAPI",
+        "Streamlit"
+      ]
     },
     "SuperStore-PowerBI-Sales-Forecast": {
       "title": "SuperStore Sales Dashboard & Forecast",
@@ -244,7 +268,13 @@
       "order": 2,
       "description": "Power BI dashboard with Python EDA and a 20-day sales forecast for a retail chain.",
       "role": "Solo: Python EDA, Power BI dashboard and DAX measures, 20-day forecast, written findings",
-      "key_insight": "Tables sub-category looked profitable but was losing money; discounts above 20% destroy margin"
+      "key_insight": "Tables sub-category looked profitable but was losing money; discounts above 20% destroy margin",
+      "stack": [
+        "Power BI",
+        "DAX",
+        "Python",
+        "Pandas"
+      ]
     },
     "Trader-Behavior-Insights": {
       "title": "Trader Behavior Insights",
@@ -252,7 +282,13 @@
       "order": 3,
       "description": "Analysis of how Fear and Greed market sentiment changes crypto trader behaviour and profit.",
       "role": "Solo: merged and cleaned two datasets, engineered features, wrote the findings",
-      "key_insight": "Discipline, not market sentiment, separates profitable traders"
+      "key_insight": "Discipline, not market sentiment, separates profitable traders",
+      "stack": [
+        "Python",
+        "Pandas",
+        "Seaborn",
+        "Jupyter"
+      ]
     },
     "sql-practice": {
       "title": "SQL Practice & E-commerce Analysis",
@@ -260,7 +296,12 @@
       "order": 4,
       "description": "PostgreSQL scripts answering real e-commerce business questions with joins, CASE, subqueries and window functions.",
       "role": "Solo: wrote all SQL scripts and business-question write-ups",
-      "key_insight": "Revenue, payment-method, repeat-customer and cancellation analysis across 3 tables"
+      "key_insight": "Revenue, payment-method, repeat-customer and cancellation analysis across 3 tables",
+      "stack": [
+        "PostgreSQL",
+        "SQL",
+        "pgAdmin"
+      ]
     },
     "VELOOP-Task01-Data-Analytics": {
       "title": "VELOOP Data Readiness Blueprint",
@@ -269,7 +310,14 @@
       "description": "Data readiness and data management blueprint delivered as a 25-section reviewer website (simulated data).",
       "role": "Data Analysis Intern: data profiling, KPIs, data dictionary, ERD, prototype dashboards and QA",
       "key_insight": "21 deliverables tracked, 90-field data dictionary, 11/11 browser tests passed",
-      "live_url": "https://velop-task01-submission.vercel.app/"
+      "live_url": "https://velop-task01-submission.vercel.app/",
+      "stack": [
+        "Data profiling",
+        "KPIs",
+        "Playwright",
+        "Vercel"
+      ],
+      "repo": "veloop-task01-data-analytics"
     },
     "diabetes-prediction-app": {
       "title": "Diabetes Risk Predictor",
@@ -278,7 +326,12 @@
       "description": "Live ML web app that scores diabetes risk from 8 health inputs using XGBoost.",
       "role": "Solo: data cleaning, XGBoost model, retraining script, Streamlit app and deployment",
       "key_insight": "Blood glucose and HbA1c, not BMI, drive the risk score (100,000 patient records)",
-      "live_url": "https://diabetes-prediction-app-pro.streamlit.app/"
+      "live_url": "https://diabetes-prediction-app-pro.streamlit.app/",
+      "stack": [
+        "Python",
+        "XGBoost",
+        "Streamlit"
+      ]
     },
     "LexAI": {
       "title": "LexAI",
@@ -287,11 +340,40 @@
       "description": "AI legal assistant giving free plain-language guidance on Indian law in English and Hinglish.",
       "role": "Solo (MCA final-year project): full ML pipeline, Flask app, Gemini fallback and deployment",
       "key_insight": "Classifiers at ~82% (category) and ~75% (risk) accuracy for IPC, BNS, CrPC and BNSS queries",
-      "live_url": "https://lexai-india.onrender.com/"
+      "live_url": "https://lexai-india.onrender.com/",
+      "stack": [
+        "Python",
+        "Flask",
+        "NLP",
+        "Gemini API"
+      ]
     }
   },
   "hidden_repos": [
     "cip-project",
     "gaurav-nikam-ds"
+  ],
+  "experience": [
+    {
+      "role": "Data Analysis Intern",
+      "org": "VELOOP Rewards  ·  Remote",
+      "date": "Oct 2026 – Nov 2026",
+      "tag": "INTERNSHIP",
+      "bullets": [
+        "Built a Data Readiness and Data Management Blueprint and a live 25-section reviewer website (18 analysis sections, 7 interactive dashboard prototypes).",
+        "Profiled the supplied workbooks for missing values and duplicate IDs; defined KPIs and data quality guardrails; documented a 90-field data dictionary, ERD and pipeline design.",
+        "Tracked 21 deliverables and validated the site with a Playwright suite (11/11 tests) and a WCAG 2.1 accessibility scan. All data was simulated."
+      ]
+    },
+    {
+      "role": "Data Analytics Virtual Job Simulation",
+      "org": "Deloitte Australia  ·  Forage",
+      "date": "2025",
+      "tag": "SIMULATION",
+      "bullets": [
+        "Built an interactive Tableau dashboard to investigate factory downtime by factory and device type.",
+        "Used Excel formulas to classify employee equality scores (Fair, Unfair, Highly Discriminative) and assess compensation fairness."
+      ]
+    }
   ]
 }

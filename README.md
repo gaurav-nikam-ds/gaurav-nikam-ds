@@ -4,6 +4,8 @@
 
 <p><a href="https://gauravnikam.vercel.app">Portfolio</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/gaurav-nikam-ds">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:gauravnikam072@gmail.com">Email</a> &nbsp;·&nbsp; <a href="https://www.kaggle.com/gnikam9211">Kaggle</a></p>
 
+**[Download resume (PDF)](docs/Gaurav_Nikam_Data_Analyst_Resume.pdf) · [Review six case studies](docs/case-studies.md)**
+
 </div>
 
 **MCA graduate (2026) · Data Analyst / Business Intelligence / MIS Reporting**
@@ -13,6 +15,8 @@ I approach analytics by starting with the business question, validating the data
 **Core toolkit:** SQL (PostgreSQL, SQLite) · Python (Pandas, NumPy) · Power BI & DAX · Excel · Tableau · exploratory data analysis · KPI reporting · data visualization.
 
 **Open to:** entry-level Data Analyst, BI Analyst, MIS Analyst and related data/reporting roles. Available to join immediately.
+
+**Analytics approach:** define the decision and KPI → profile and validate data → analyse patterns → communicate findings and limitations → recommend measurable next steps.
 
 <img src="assets/title-impact.svg#gh-light-mode-only" width="100%" alt="Impact at a glance"/><img src="assets/title-impact-dark.svg#gh-dark-mode-only" width="100%" alt="Impact at a glance"/>
 
@@ -109,6 +113,8 @@ Reproducible Python/SQL audit, KPI definitions, ERD, 90-field data dictionary, s
 </details>
 
 *DP-203 is preparation training, not a claim of Microsoft exam certification. Virtual job simulations are not employment.*
+
+[Credential register and verification status](docs/credentials.md)
 
 
 <img src="assets/contact.svg#gh-light-mode-only" width="100%" alt="Let&#x27;s work together — open to Data Analyst, BI Analyst and MIS Analyst roles"/><img src="assets/contact-dark.svg#gh-dark-mode-only" width="100%" alt="Let&#x27;s work together — open to Data Analyst, BI Analyst and MIS Analyst roles"/>

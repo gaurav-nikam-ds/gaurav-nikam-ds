@@ -79,11 +79,11 @@ def build_readme(config):
     link_row = " &nbsp;·&nbsp; ".join(f'<a href="{escape(url, quote=True)}">{label}</a>' for label, url in links)
     lines = ['<div align="center">', "",
              themed_image("hero", "100%", f"{p['name']}, Data Analyst: SQL, Python, Power BI, Excel"),
-             "", f"<p>{link_row}</p>", "", "</div>", "",
+             "", f"<p>{link_row}</p>", "", "**[Download resume (PDF)](docs/Gaurav_Nikam_Data_Analyst_Resume.pdf) · [Review six case studies](docs/case-studies.md)**", "", "</div>", "",
              "**MCA graduate (2026) · Data Analyst / Business Intelligence / MIS Reporting**",
              "", "I approach analytics by starting with the business question, validating the data, choosing the right method, and turning results into decisions. My work spans customer retention, retail profitability, e-commerce reporting, product analytics and data quality.",
              "", "**Core toolkit:** SQL (PostgreSQL, SQLite) · Python (Pandas, NumPy) · Power BI & DAX · Excel · Tableau · exploratory data analysis · KPI reporting · data visualization.",
-             "", "**Open to:** entry-level Data Analyst, BI Analyst, MIS Analyst and related data/reporting roles. Available to join immediately."]
+             "", "**Open to:** entry-level Data Analyst, BI Analyst, MIS Analyst and related data/reporting roles. Available to join immediately.", "", "**Analytics approach:** define the decision and KPI → profile and validate data → analyse patterns → communicate findings and limitations → recommend measurable next steps."]
     stats_label = "; ".join(f"{number}: {label}" for number, label in p["stats_cards"])
     section(lines, "impact", "Impact at a glance", themed_image("stats", "100%", stats_label))
     lines += ["*Metrics shown are documented project or assignment results, not claims of employer production impact.*", ""]
@@ -124,6 +124,7 @@ def build_readme(config):
         lines += ["<details>", f"<summary>View {len(other_certs)} additional courses, credentials and simulations</summary>", ""]
         lines += [f"- {c['name']} — {c['issuer']}, {c['date']}" for c in other_certs]
         lines += ["", "</details>", "", "*DP-203 is preparation training, not a claim of Microsoft exam certification. Virtual job simulations are not employment.*", ""]
+    lines += ["[Credential register and verification status](docs/credentials.md)", ""]
     lines += ["", themed_image("contact", "100%", "Let's work together — open to Data Analyst, BI Analyst and MIS Analyst roles"), ""]
     return "\n".join(lines)
 

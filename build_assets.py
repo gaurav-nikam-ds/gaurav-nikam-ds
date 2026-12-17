@@ -160,11 +160,11 @@ def hero():
         f'<rect width="{W}" height="{H}" rx="16" fill="url(#hg)"/>'
         f'<rect x="56" y="46" width="268" height="32" rx="16" fill="#0A3F3C" stroke="{AMBER_L}" stroke-opacity="0.7"/>'
         f'<circle cx="76" cy="62" r="5" fill="{AMBER_L}"/>'
-        + text(90, 67, "OPEN TO WORK  ·  PUNE, INDIA", 12, AMBER_L, 700, 'letter-spacing="1"')
+        + text(90, 67, "OPEN TO WORK  ·  ENTRY LEVEL", 12, AMBER_L, 700, 'letter-spacing="1"')
         + text(56, 146, "Gaurav Nikam", 64, "#FFFFFF", 800)
         + text(56, 196, "Data Analyst", 34, AMBER_L, 700)
         + text(56, 236, "SQL  ·  Python  ·  Power BI  ·  Excel", 19, "#CDEBE7", 500)
-        + text(56, 274, "I turn messy data into decisions: dashboards, forecasts and live apps.", 15, "#9CCFC9")
+        + text(56, 274, "Business questions  →  clean data  →  decisions.", 15, "#9CCFC9")
         + f'<rect x="56" y="292" width="64" height="3" rx="1.5" fill="{AMBER}"/>'
         + f'<line x1="640" y1="272" x2="960" y2="272" stroke="#2FA39A" stroke-opacity="0.5"/>'
         + f'<path d="{line}" fill="none" stroke="{AMBER_L}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>{bars}{dots}'
@@ -232,18 +232,19 @@ def project_cards(overrides):
     ordered = sorted(overrides.items(), key=lambda kv: kv[1].get("order", 999))
     for i, (repo, o) in enumerate(ordered):
         a = ACC[i % 4]
-        W, H = 488, 338
+        W, H = 488, 368
         title = o.get("title", repo)
         body = (card(1, 1, W - 2, H - 2, 16)
                 + f'<rect x="22" y="1" width="{W - 44}" height="5" rx="2.5" fill="{a["m"]}"/>')
+        body += text(24, 30, o.get("tag", "WORK SAMPLE"), 10.5, a["m"], 800, 'letter-spacing="1.3"')
         title_lines = wrap(title, 32)
         for k, line in enumerate(title_lines):
-            body += text(24, 42 + k * 25, line, 22, INK, 800)
-        y = 42 + (len(title_lines) - 1) * 25 + 26
+            body += text(24, 58 + k * 25, line, 22, INK, 800)
+        y = 58 + (len(title_lines) - 1) * 25 + 28
         block, n = lines_block(24, y, wrap(o.get("description", ""), 62), 13, MUTED, 17, 400)
         body += block
         y += (n - 1) * 17 + 26
-        body += text(24, y, "BUSINESS RESULT", 10.5, a["m"], 800, 'letter-spacing="1.2"')
+        body += text(24, y, "RESULT / EVIDENCE", 10.5, a["m"], 800, 'letter-spacing="1.2"')
         block, n = lines_block(24, y + 18, wrap(o.get("key_insight", ""), 61), 13, INK, 17, 700)
         body += block
         y += 18 + (n - 1) * 17 + 28
@@ -278,6 +279,20 @@ def skills(groups):
             x += w + 10
         y += 74
     write("skills.svg", svg(W, y, body, "Skills: " + "; ".join(f"{c}: {', '.join(n)}" for c, n in groups)))
+
+def capabilities(items):
+    W, row_h = 1000, 116
+    body = ""
+    for i, item in enumerate(items):
+        a = ACC[i % 4]
+        y = i * row_h
+        body += card(1, y + 3, W - 2, row_h - 9, 12)
+        body += f'<rect x="1" y="{y+3}" width="6" height="{row_h-9}" rx="3" fill="{a["m"]}"/>'
+        body += text(25, y + 31, item["title"], 17, INK, 800)
+        body += text(25, y + 55, item["tools"], 13.5, a["m"], 700)
+        body += lines_block(25, y + 80, wrap(item["proof"], 130), 13.5, BODY, 17, 500)[0]
+    label = " | ".join(f'{x["title"]}: {x["tools"]}. {x["proof"]}' for x in items)
+    write("capabilities.svg", svg(W, row_h*len(items), body, label))
 
 
 # ---------------------------------------------------------------- certs
@@ -333,7 +348,7 @@ def main():
     cfg = json.load(open("portfolio.json", encoding="utf-8"))
     hero()
     for n, l in [("impact", "Impact at a glance"), ("about", "About me"), ("experience", "Experience"),
-                 ("projects", "Featured analytics projects"), ("additional", "Additional technical projects"), ("skills", "Technical skills"), ("certs", "Certifications"),
+                 ("projects", "Featured analytics case studies"), ("research", "Applied analysis & continuous practice"), ("additional", "Predictive analytics & NLP applications"), ("engineering", "Additional product engineering"), ("skills", "Technical strengths & evidence"), ("certs", "Certifications & professional learning"),
                  ("education", "Education")]:
         section_title(n, l)
     stats(cfg["profile"]["stats_cards"])
@@ -343,8 +358,11 @@ def main():
     for s in cfg["skills"]:
         groups.setdefault(s["category"], []).append(s["name"])
     skills(list(groups.items()))
+    if cfg.get("capabilities"):
+        capabilities(cfg["capabilities"])
     certs(cfg["certifications"])
-    certs(cfg["certifications"][:3], "certs-featured.svg")
+    featured = set(cfg.get("featured_cert_names", []))
+    certs([item for item in cfg["certifications"] if item["name"] in featured], "certs-featured.svg")
     education(cfg["education"])
     contact()
     action_buttons()

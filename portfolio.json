@@ -1,14 +1,14 @@
 {
-  "_readme": "Single source of truth for README.md. Edit this file — update_readme.py regenerates everything between the <!-- ...:START --> / <!-- ...:END --> markers. Project description/tags/live-link are pulled live from GitHub (repo description, topics, homepage); project_overrides only adds emoji, a key insight, and display order on top of that.",
+  "_readme": "Recruiter-facing profile source of truth. Project findings are documented in the linked public repositories; simulated data, practice and prototypes are explicitly identified.",
   "profile": {
     "name": "Gaurav Nikam",
     "roles": [
       "Data Analyst",
-      "ML Engineer",
-      "BI Developer"
+      "BI Analyst",
+      "MIS Analyst"
     ],
-    "tagline": "Turning raw data into real decisions",
-    "bio": "Data analyst fresher from Pune, Maharashtra with a BBA-CA background and an MCA (2024-2026) from Sinhgad Institute of Management. Focused on e-commerce and business analytics: customer behavior, sales patterns, and operational data.",
+    "tagline": "Business questions → evidence → decisions",
+    "bio": "MCA graduate focused on BI, reporting and business analytics. Practical evidence spans SQL, Python, Power BI, Excel, data quality, forecasting and deployed analytical prototypes.",
     "location": "Pune, Maharashtra, India",
     "open_to_work": true,
     "email": "gauravnikam072@gmail.com",
@@ -19,27 +19,25 @@
       "github": "https://github.com/gaurav-nikam-ds"
     },
     "quick_stats": {
-      "live_apps": "4",
-      "projects": "7",
-      "records_analyzed": "100K+",
-      "certifications": "17"
+      "public_work_samples": "11",
+      "certifications_and_training": "17"
     },
     "stats_cards": [
       [
         "7,043",
-        "customers analysed in the churn project; 1,769 flagged high-risk"
+        "telecom customers analysed; 1,769 flagged high risk"
       ],
       [
-        "100,000",
-        "patient records used to train a live diabetes-risk app"
+        "0.84",
+        "ROC-AUC; 81% accuracy on the churn held-out test set"
       ],
       [
         "20-day",
-        "sales forecast built with Power BI and Python"
+        "retail sales forecast with ETS and 95% interval"
       ],
       [
         "21",
-        "deliverables tracked at VELOOP; 11/11 site tests passed"
+        "VELOOP assignment deliverables; 11/11 live browser tests passed"
       ]
     ]
   },
@@ -251,38 +249,118 @@
       "title": "Customer Churn Prediction",
       "emoji": "📉",
       "order": 1,
-      "description": "Predicts which telecom customers will leave and why, with a live risk dashboard.",
-      "role": "Solo: data cleaning, Scikit-learn model, FastAPI endpoint, Streamlit app and deployment",
-      "key_insight": "1,769 of 7,043 customers (25.1%) flagged high risk; month-to-month customers churn ~3x faster",
+      "description": "Telecom customer retention dashboard with high/medium/low risk segmentation.",
+      "role": "Cleaned data; trained Logistic Regression pipeline; built FastAPI and Streamlit risk dashboards.",
+      "key_insight": "1,769/7,043 (25.1%) high-risk; test accuracy 81%, ROC-AUC 0.84; month-to-month churn nearly 3×.",
       "live_url": "https://customer-churn-prediction-7dmchid9v9vkkyigyn3ivc.streamlit.app/",
       "stack": [
         "Python",
         "Scikit-learn",
         "FastAPI",
         "Streamlit"
-      ]
+      ],
+      "tag": "CUSTOMER ANALYTICS"
     },
     "SuperStore-PowerBI-Sales-Forecast": {
       "title": "SuperStore Sales Dashboard & Forecast",
       "emoji": "📊",
       "order": 2,
-      "description": "Power BI dashboard with Python EDA and a 20-day sales forecast for a retail chain.",
-      "role": "Solo: Python EDA, Power BI dashboard and DAX measures, 20-day forecast, written findings",
-      "key_insight": "Tables sub-category looked profitable but was losing money; discounts above 20% destroy margin",
+      "description": "Interactive retail sales, profit, geography and category analysis.",
+      "role": "Python EDA, DAX measures, Power BI dashboard and ETS 20-day forecast with 95% interval.",
+      "key_insight": "Tables were loss-making; discounts above 20% eroded margin; Q4 seasonality informs planning.",
       "stack": [
         "Power BI",
         "DAX",
         "Python",
         "Pandas"
-      ]
+      ],
+      "tag": "BUSINESS INTELLIGENCE"
     },
     "Trader-Behavior-Insights": {
       "title": "Trader Behavior Insights",
       "emoji": "📈",
+      "order": 5,
+      "description": "Merged historical trades and market sentiment by date to compare trader behaviour.",
+      "role": "Cleaned and joined two datasets; engineered PnL, trade frequency and profitability segments.",
+      "key_insight": "In the analysed data, stable performance separated disciplined traders; overtrading in Fear correlated with losses.",
+      "stack": [
+        "Python",
+        "Pandas",
+        "Seaborn",
+        "Jupyter"
+      ],
+      "tag": "BEHAVIORAL ANALYTICS"
+    },
+    "sql-practice": {
+      "title": "SQL Practice & E-commerce Analysis",
+      "emoji": "🗄️",
       "order": 3,
-      "description": "Analysis of how Fear and Greed market sentiment changes crypto trader behaviour and profit.",
-      "role": "Solo: merged and cleaned two datasets, engineered features, wrote the findings",
-      "key_insight": "Discipline, not market sentiment, separates profitable traders",
+      "description": "Seven SQL scripts and documented business questions using three relational tables.",
+      "role": "Built schema and queries: joins, aggregations, CASE, COALESCE, subqueries and windows.",
+      "key_insight": "Analysed revenue/AOV, repeat customers, payment methods, returns and cancellation rates.",
+      "stack": [
+        "PostgreSQL",
+        "SQL",
+        "pgAdmin"
+      ],
+      "tag": "SQL / E-COMMERCE"
+    },
+    "VELOOP-Task01-Data-Analytics": {
+      "title": "VELOOP Data Readiness Blueprint",
+      "emoji": "🧭",
+      "order": 0,
+      "description": "Product analytics and data-readiness blueprint; simulated assignment data.",
+      "role": "Python/SQL profiling, source coverage, KPI definitions, ERD, data dictionary, QA and handoff.",
+      "key_insight": "25-section reviewer workspace, 90-field dictionary, 21 deliverables, 11/11 live browser tests.",
+      "live_url": "https://velop-task01-submission.vercel.app/",
+      "stack": [
+        "Python",
+        "SQL",
+        "Playwright",
+        "Vercel"
+      ],
+      "repo": "veloop-task01-data-analytics",
+      "tag": "INTERNSHIP ASSIGNMENT"
+    },
+    "diabetes-prediction-app": {
+      "title": "Diabetes Risk Predictor",
+      "emoji": "🩺",
+      "order": 7,
+      "description": "Educational diabetes-risk app using 8 inputs and 100,000 dataset records.",
+      "role": "Cleaned data; class-weighted XGBoost pipeline; built retraining script and Streamlit demo.",
+      "key_insight": "Glucose and HbA1c dominated model feature importance; educational only, not diagnostic.",
+      "live_url": "https://diabetes-prediction-app-pro.streamlit.app/",
+      "stack": [
+        "Python",
+        "XGBoost",
+        "Scikit-learn",
+        "Streamlit"
+      ],
+      "tag": "ML PROTOTYPE"
+    },
+    "LexAI": {
+      "title": "LexAI",
+      "emoji": "⚖️",
+      "order": 8,
+      "description": "Indian legal-information prototype with ML classification and Gemini fallback.",
+      "role": "Data preparation, TF-IDF/Random Forest, Flask, SQLite, four user roles and container setup.",
+      "key_insight": "Documented category accuracy ~82% and risk accuracy ~75%; informational prototype, not legal advice.",
+      "live_url": "https://lexai-india.onrender.com/",
+      "stack": [
+        "Python",
+        "Flask",
+        "NLP",
+        "SQLite"
+      ],
+      "tag": "MCA CAPSTONE"
+    },
+    "cognifyz-data-analysis-internship": {
+      "title": "Restaurant Market Analysis",
+      "order": 4,
+      "tag": "TASK PORTFOLIO",
+      "description": "Eight task-based analyses on 9,551 restaurants, 21 columns; Level 1 and 2 notebooks.",
+      "role": "Pandas cleaning, cuisine/city/price analysis, geographic plots and rating comparisons.",
+      "key_insight": "Delivery rating gap largely disappeared after excluding 2,148 unrated restaurants (3.38 vs 3.47).",
       "stack": [
         "Python",
         "Pandas",
@@ -290,62 +368,46 @@
         "Jupyter"
       ]
     },
-    "sql-practice": {
-      "title": "SQL Practice & E-commerce Analysis",
-      "emoji": "🗄️",
-      "order": 4,
-      "description": "PostgreSQL scripts answering real e-commerce business questions with joins, CASE, subqueries and window functions.",
-      "role": "Solo: wrote all SQL scripts and business-question write-ups",
-      "key_insight": "Revenue, payment-method, repeat-customer and cancellation analysis across 3 tables",
-      "stack": [
-        "PostgreSQL",
-        "SQL",
-        "pgAdmin"
-      ]
-    },
-    "VELOOP-Task01-Data-Analytics": {
-      "title": "VELOOP Data Readiness Blueprint",
-      "emoji": "🧭",
-      "order": 5,
-      "description": "Data readiness and data management blueprint delivered as a 25-section reviewer website (simulated data).",
-      "role": "Data Analysis Intern: data profiling, KPIs, data dictionary, ERD, prototype dashboards and QA",
-      "key_insight": "21 deliverables tracked, 90-field data dictionary, 11/11 browser tests passed",
-      "live_url": "https://velop-task01-submission.vercel.app/",
-      "stack": [
-        "Data profiling",
-        "KPIs",
-        "Playwright",
-        "Vercel"
-      ],
-      "repo": "veloop-task01-data-analytics"
-    },
-    "diabetes-prediction-app": {
-      "title": "Diabetes Risk Predictor",
-      "emoji": "🩺",
+    "Machine-Learning-Practice": {
+      "title": "ML Practice Lab",
       "order": 6,
-      "description": "Live ML web app that scores diabetes risk from 8 health inputs using XGBoost.",
-      "role": "Solo: data cleaning, XGBoost model, retraining script, Streamlit app and deployment",
-      "key_insight": "Blood glucose and HbA1c, not BMI, drive the risk score (100,000 patient records)",
-      "live_url": "https://diabetes-prediction-app-pro.streamlit.app/",
+      "tag": "IN PROGRESS",
+      "description": "Structured practice on a deliberately messy synthetic churn dataset: 12,150 rows × 29 fields.",
+      "role": "Completed loading, inspection, cleaning and EDA; checked plots against numeric evidence.",
+      "key_insight": "26 documented exercises completed; modelling and evaluation sections remain pending.",
       "stack": [
-        "Python",
-        "XGBoost",
-        "Streamlit"
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn"
       ]
     },
-    "LexAI": {
-      "title": "LexAI",
-      "emoji": "⚖️",
-      "order": 7,
-      "description": "AI legal assistant giving free plain-language guidance on Indian law in English and Hinglish.",
-      "role": "Solo (MCA final-year project): full ML pipeline, Flask app, Gemini fallback and deployment",
-      "key_insight": "Classifiers at ~82% (category) and ~75% (risk) accuracy for IPC, BNS, CrPC and BNSS queries",
-      "live_url": "https://lexai-india.onrender.com/",
+    "clipforge-ai": {
+      "title": "ClipForge AI Studio",
+      "order": 9,
+      "tag": "BROWSER / AI PROTOTYPE",
+      "description": "Browser-first video editing and captioning prototype with a separate Python captioning MVP.",
+      "role": "Timeline editing, SRT import/export, canvas output and optional local transcription; smoke-test setup.",
+      "key_insight": "Implemented controls and smoke tests; end-to-end real-media export/transcription still need validation.",
       "stack": [
+        "JavaScript",
         "Python",
+        "FFmpeg",
+        "Playwright"
+      ]
+    },
+    "portfolio": {
+      "title": "Portfolio Web Application",
+      "order": 10,
+      "tag": "FULL-STACK PROJECT",
+      "description": "Flask-backed portfolio with editable data, API endpoints and a static frontend.",
+      "role": "Flask/SQLAlchemy models, SQLite/PostgreSQL configuration, Docker and pytest setup.",
+      "key_insight": "Documented local/deployment workflows, project/skills APIs and analytics/contact routes.",
+      "stack": [
         "Flask",
-        "NLP",
-        "Gemini API"
+        "SQLAlchemy",
+        "Docker",
+        "PostgreSQL"
       ]
     }
   },
@@ -360,9 +422,10 @@
       "date": "Oct 2026 – Nov 2026",
       "tag": "INTERNSHIP",
       "bullets": [
-        "Built a Data Readiness and Data Management Blueprint and a live 25-section reviewer website (18 analysis sections, 7 interactive dashboard prototypes).",
-        "Profiled the supplied workbooks for missing values and duplicate IDs; defined KPIs and data quality guardrails; documented a 90-field data dictionary, ERD and pipeline design.",
-        "Tracked 21 deliverables and validated the site with a Playwright suite (11/11 tests) and a WCAG 2.1 accessibility scan. All data was simulated."
+        "Built a 25-section analytics reviewer workspace: 18 analytical specifications and 7 interactive dashboard prototypes.",
+        "Profiled 1,000 clean user records and a 1,008-row messy audit sheet using pandas and SQL; found 8 repeated ID rows and 1 missing registration timestamp.",
+        "Defined KPI requirements, source coverage, validation rules, a 90-field dictionary, logical ERD, pipeline design and ownership handoff.",
+        "Tracked 21 deliverables; 11/11 browser tests passed and 25 sections received a WCAG 2.1 A/AA scan. Assignment data was simulated; no production integration."
       ]
     },
     {
@@ -371,9 +434,95 @@
       "date": "2025",
       "tag": "SIMULATION",
       "bullets": [
-        "Built an interactive Tableau dashboard to investigate factory downtime by factory and device type.",
-        "Used Excel formulas to classify employee equality scores (Fair, Unfair, Highly Discriminative) and assess compensation fairness."
+        "Built a Tableau dashboard exploring factory downtime by factory and device type.",
+        "Used Excel formulas to classify equality scores and assess compensation fairness. Forage virtual simulation, not employment."
       ]
+    }
+  ],
+  "capabilities": [
+    {
+      "title": "Business analysis & BI",
+      "tools": "KPI definition · Power BI · DAX · Tableau · Excel",
+      "proof": "Retail profit drivers, sales forecast, factory downtime and decision-oriented dashboard design."
+    },
+    {
+      "title": "SQL & relational data",
+      "tools": "PostgreSQL · SQLite · JOINs · CASE · window functions · subqueries",
+      "proof": "Revenue, average order value, retention segments and cancellation analysis across customer/product/order tables."
+    },
+    {
+      "title": "Python & data quality",
+      "tools": "Pandas · NumPy · EDA · Matplotlib · Seaborn · Jupyter",
+      "proof": "Missingness, duplicate-ID checks, data profiling, grouping, feature engineering and numeric validation."
+    },
+    {
+      "title": "Analytics readiness",
+      "tools": "Data dictionary · ERD · KPI guardrails · source mapping · QA",
+      "proof": "90-field dictionary, 21 tracked deliverables, simulated-data source audit and handoff documentation."
+    },
+    {
+      "title": "Machine learning & NLP",
+      "tools": "Scikit-learn · Logistic Regression · XGBoost · TF-IDF · Random Forest",
+      "proof": "Held-out model evaluation, imbalance handling, pipelines, risk scoring and text classification."
+    },
+    {
+      "title": "Apps & delivery",
+      "tools": "Streamlit · FastAPI · Flask · HTML/CSS/JS · GitHub Actions · Docker",
+      "proof": "Interactive demos, API endpoints, Vercel/Streamlit deployment, Playwright browser QA and reproducible code."
+    }
+  ],
+  "project_groups": [
+    {
+      "asset": "projects",
+      "label": "Featured analytics case studies",
+      "repos": [
+        "customer-churn-prediction",
+        "SuperStore-PowerBI-Sales-Forecast",
+        "sql-practice",
+        "cognifyz-data-analysis-internship"
+      ]
+    },
+    {
+      "asset": "research",
+      "label": "Applied analysis & continuous practice",
+      "repos": [
+        "Trader-Behavior-Insights",
+        "Machine-Learning-Practice"
+      ]
+    },
+    {
+      "asset": "additional",
+      "label": "Predictive analytics & NLP applications",
+      "repos": [
+        "diabetes-prediction-app",
+        "LexAI"
+      ]
+    },
+    {
+      "asset": "engineering",
+      "label": "Additional product engineering",
+      "repos": [
+        "clipforge-ai",
+        "portfolio"
+      ]
+    }
+  ],
+  "featured_cert_names": [
+    "Associate Data Analyst in SQL",
+    "Introduction to Power BI",
+    "SQL (Basic, Intermediate, Advanced)",
+    "Python 101 for Data Science",
+    "Advanced Excel, PowerPoint & Word",
+    "Machine Learning with Python"
+  ],
+  "project_screenshots": [
+    {
+      "title": "Customer Churn — executive risk dashboard",
+      "url": "https://raw.githubusercontent.com/gaurav-nikam-ds/customer-churn-prediction/main/screenshots/02_summary.png"
+    },
+    {
+      "title": "SuperStore — Power BI sales overview",
+      "url": "https://raw.githubusercontent.com/gaurav-nikam-ds/SuperStore-PowerBI-Sales-Forecast/main/screenshots/dashboard_overview.png"
     }
   ]
 }
